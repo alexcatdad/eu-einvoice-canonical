@@ -1,4 +1,4 @@
-// The GitHub Pages site. Run `bun run build:site` from the repository root: site/prepare.ts writes the generated
+// The static site. Run `bun run build:site` from the repository root: site/prepare.ts writes the generated
 // content first (docs pages from the README, sidebar, static files), then Astro builds into ../dist.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,12 +8,11 @@ import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
+import { BASE, REPO_URL as REPO, SITE_URL } from './site.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const generated = (name) => JSON.parse(readFileSync(join(here, '.generated', name), 'utf8'));
-const SITE = 'https://alexcatdad.github.io';
-const BASE = '/eu-einvoice-canonical/';
-const REPO = 'https://github.com/alexcatdad/eu-einvoice-canonical';
+const SITE = new URL(SITE_URL).origin;
 const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap';
 
 /** A small page at each address of the hand-built site that moved, pointing at the new one. */

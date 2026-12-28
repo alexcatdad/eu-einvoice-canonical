@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { chromium, firefox, type Page, webkit } from 'playwright';
 
-const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/eu-einvoice-canonical/';
+const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/';
 const pdf = (name: string) => join(import.meta.dir, '../test/pdf-synth', name);
 
 async function drop(page: Page, name: string) {

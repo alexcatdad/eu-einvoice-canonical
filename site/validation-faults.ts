@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
-const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/eu-einvoice-canonical/';
+const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/';
 const fixture = async (name: string) => Bun.file(new URL(`../test/fixtures/${name}`, import.meta.url)).text();
 const browser = await chromium.launch();
 try {
