@@ -3,11 +3,12 @@
  * Astro config and pages, and the tests. Nothing here runs in the browser.
  */
 
-export const SITE_URL = 'https://alexcatdad.github.io/eu-einvoice-canonical/';
+export const SITE_URL =
+  process.env.LEGACY_PAGES === '1' ? 'https://alexcatdad.github.io/eu-einvoice-canonical/' : 'https://eu-einvoice-canonical.escu.dev/';
 export const REPO_URL = 'https://github.com/alexcatdad/eu-einvoice-canonical';
 export const SITE_NAME = 'E-invoice to JSON';
-/** The path the site is served under on GitHub Pages. */
-export const BASE = '/eu-einvoice-canonical/';
+/** Deployment base for the current build. */
+export const BASE = new URL(SITE_URL).pathname;
 
 /**
  * Pages of the hand-built site that moved when the site became an Astro build. Each old address gets a small

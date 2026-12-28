@@ -126,6 +126,20 @@ jobs:
       - name: Verify distributable inventory and browser results
         if: matrix.browser == 'chromium'
         run: bun site/check-validation.ts distribution-acceptance.ts
+      - name: Check static asset sizes
+        if: matrix.browser == 'chromium'
+        run: test -z "$(find dist -size +26214400c -print -quit)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.browser == 'chromium' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+      - name: Rebuild under the existing GitHub Pages project path
+        if: matrix.browser == 'chromium' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          LEGACY_PAGES: '1'
+        run: bun run build:site
       - name: Upload the site
         if: matrix.browser == 'chromium' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -180,3 +194,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  cloudflare:
+    needs: [test, site]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    uses: alexcatdad/ci-actions/.github/workflows/cloudflare-static-deploy.yml@c8565961b888546c821d30fdb06c484a2c71ff3e
+    with:
+      worker-name: eu-einvoice-canonical

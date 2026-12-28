@@ -89,7 +89,7 @@ test('aggregate counts per corpus and format, clusters errors and rates BR-CO wa
   expect(html).toContain('<h2>By format</h2>');
   expect(html).toContain('Bad value');
   expect(describeReport(report)).toContain(`${report.totals.files} files`);
-  expect(linkHtml(report)).toContain('href="/eu-einvoice-canonical/corpus/"');
+  expect(linkHtml(report)).toContain('href="/corpus/"');
 });
 
 test('the page escapes messages from files', () => {

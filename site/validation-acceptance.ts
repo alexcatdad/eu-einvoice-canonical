@@ -33,7 +33,7 @@ interface Scenario {
   unsupportedChain?: boolean;
 }
 const root = join(import.meta.dir, '..');
-const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/eu-einvoice-canonical/';
+const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/';
 const controls: Control[] = JSON.parse(readFileSync(join(root, 'conformance/validation-cases.json'), 'utf8'));
 const scenarios: Scenario[] = [];
 const skipped: string[] = [];

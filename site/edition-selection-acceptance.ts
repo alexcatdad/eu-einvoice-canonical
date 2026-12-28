@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { chromium, firefox, webkit } from 'playwright';
 
-const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/eu-einvoice-canonical/';
+const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/';
 const xml = await Bun.file(new URL('../test/fixtures/en16931-cii.xml', import.meta.url)).text();
 const earve = await Bun.file(new URL('../test/validation-fixtures/national/e-arve.xml', import.meta.url)).text();
 const ordinaryEarve = await Bun.file(new URL('../test/validation-fixtures/remaining-legacy/e-arve-1.2.xml', import.meta.url)).text();

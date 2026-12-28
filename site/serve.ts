@@ -1,6 +1,6 @@
 /**
- * Serves dist/ the way GitHub Pages does, under the same base path, for local testing:
- *   bun run serve:site [port]    then open http://localhost:4173/eu-einvoice-canonical/
+ * Serves dist/ under the configured base path, for local testing:
+ *   bun run serve:site [port]    then open http://localhost:4173/
  */
 import { join, normalize } from 'node:path';
 import { BASE } from './site.js';

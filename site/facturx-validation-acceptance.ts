@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
 import { validateSource } from '../src/index.js';
 
-const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/eu-einvoice-canonical/';
+const base = process.env.VALIDATION_SITE_URL ?? 'http://localhost:4291/';
 const statuses = { passed: 'Passed', failed: 'Failed', 'not-run': 'Not run', unavailable: 'Unavailable' };
 for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   const browser = await engine.launch({ headless: true });
