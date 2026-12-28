@@ -1,0 +1,29 @@
+# RO e-Factura (CIUS-RO)
+
+- Format id: `cius-ro`
+- Countries: Romania (RO)
+- Status: in active use
+- Parser: `ubl` family, converts to canonical JSON
+
+Downloaded from ANAF SPV as a ZIP holding the invoice and a detached XMLDSig signature file.
+
+## Where you will receive it
+
+- **RO**: `cius-ro`. Mandatory via ANAF SPV; downloads are ZIPs with a detached signature.
+
+## Mapping notes for the `ubl` parser family
+
+- Phase 1. Covers: Peppol BIS 3 + self-billing, XRechnung UBL, NLCIUS, CIUS-RO, CIUS-PT, HR-CIUS, OIOUBL 3, UBL.BE, PINT, BIS 2 (best-effort), OIOUBL 2. One parser, profile-specific rules on top. Invoice vs CreditNote element names differ (`InvoicedQuantity`/`CreditedQuantity`). UBL 2.1 CreditNote has no root `cbc:DueDate`: read `cac:PaymentMeans/cbc:PaymentDueDate`, and accept a root `cbc:DueDate` only as a fallback with a warning (it appears in some XRechnung test files).
+
+The same parser family handles the formats listed in [Build order and mapping notes](https://eu-einvoice-canonical.escu.dev/docs/build-order/).
+
+## Check it
+
+- Drop a RO e-Factura (CIUS-RO) file into the [browser converter](https://eu-einvoice-canonical.escu.dev/) to get canonical JSON; nothing is uploaded.
+- [Conformance checklist](https://eu-einvoice-canonical.escu.dev/conformance/): fixtures, real samples, mapping source and validation for this format.
+- Output shape: [canonical-invoice.v1.schema.json](https://eu-einvoice-canonical.escu.dev/schemas/canonical-invoice.v1.schema.json).
+
+## Related
+
+- [All supported formats](https://eu-einvoice-canonical.escu.dev/docs/formats/)
+- [Conformance checklist](https://eu-einvoice-canonical.escu.dev/conformance/)

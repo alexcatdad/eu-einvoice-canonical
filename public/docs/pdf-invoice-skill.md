@@ -1,0 +1,3 @@
+# PDF invoice conversion skill
+
+The repository-scoped [`pdf-invoice-to-xml` skill](https://github.com/alexcatdad/eu-einvoice-canonical/blob/main/.agents/skills/pdf-invoice-to-xml/SKILL.md) guides Codex through one-off transcription of born-digital invoice PDFs without usable embedded XML into UBL/CII, with source-fidelity, arithmetic, validation and round-trip checks. Invoke `$pdf-invoice-to-xml` in a fresh session in this checkout. [Setup and tool prerequisites](https://github.com/alexcatdad/eu-einvoice-canonical/blob/main/.agents/skills/pdf-invoice-to-xml/references/tools.md) also cover installation in another project. The skill uses the active model and local tools; it adds no PDF dependencies to canonical conversion. OCR is outside its initial scope.

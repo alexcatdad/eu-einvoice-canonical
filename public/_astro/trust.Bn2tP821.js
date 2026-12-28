@@ -1,0 +1,2 @@
+import{_ as e}from"./src.DBG6vRSD.js";var t=`eu-trust-snapshot.json`;async function n(){let n=await fetch(t);if(!n.ok)throw Error(`HTTP ${n.status}`);return{snapshot:e(await n.text())}}export{n as loadSiteTrust};
+//# sourceMappingURL=trust.Bn2tP821.js.map

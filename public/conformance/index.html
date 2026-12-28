@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Conformance checklist | E-invoice to JSON</title><link rel="canonical" href="https://eu-einvoice-canonical.escu.dev/conformance/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.3.8"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Conformance checklist"/><meta property="og:type" content="article"/><meta property="og:url" content="https://eu-einvoice-canonical.escu.dev/conformance/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Where every supported e-invoice format stands: detection rule, fixtures, parser, real samples, mapping source and validation layers, generated from the code on every build."/><meta property="og:site_name" content="E-invoice to JSON"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Where every supported e-invoice format stands: detection rule, fixtures, parser, real samples, mapping source and validation layers, generated from the code on every build."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/middleware.BhLUjAay.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-nen7h5rs"><div class="title-wrapper astro-nen7h5rs"><a href="/" class="site-title astro-hen6hmfb">E-invoice to JSON</a></div><nav class="site-nav astro-nen7h5rs" aria-label="Site"><ul class="astro-nen7h5rs"><li class="astro-nen7h5rs"><a href="/" class="astro-nen7h5rs">Converter</a></li><li class="astro-nen7h5rs"><a href="/docs/" class="astro-nen7h5rs">Docs</a></li><li class="astro-nen7h5rs"><a href="/conformance/" aria-current="page" class="astro-nen7h5rs">Formats</a></li><li class="astro-nen7h5rs"><a href="/corpus/" class="astro-nen7h5rs">Results</a></li><li class="astro-nen7h5rs"><a href="/api-reference/" class="astro-nen7h5rs">API reference</a></li><li class="astro-nen7h5rs"><a href="/deliverables/" class="astro-nen7h5rs">Deliverables</a></li></ul></nav><div class="right-group print:hidden astro-nen7h5rs"><site-search class="astro-nen7h5rs astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.D2N1Rebj.js"></script><div class="wide-only astro-nen7h5rs"><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">Dark</option><option value="light" class="astro-2z5xp7gb">Light</option><option value="auto" selected class="astro-2z5xp7gb">Auto</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);
+//# sourceMappingURL=ThemeSelect.astro_astro_type_script_index_0_lang.COBTTKEJ.js.map</script></div><a class="github wide-only astro-nen7h5rs" href="https://github.com/alexcatdad/eu-einvoice-canonical">GitHub</a><details class="site-menu astro-nen7h5rs"><summary class="astro-nen7h5rs"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" class="astro-nen7h5rs"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="astro-nen7h5rs"></path></svg><span class="menu-label astro-nen7h5rs">Menu</span></summary><div class="site-menu-panel astro-nen7h5rs"><nav aria-label="Site" class="astro-nen7h5rs"><ul class="astro-nen7h5rs"><li class="astro-nen7h5rs"><a href="/" class="astro-nen7h5rs">Converter</a></li><li class="astro-nen7h5rs"><a href="/docs/" class="astro-nen7h5rs">Docs</a></li><li class="astro-nen7h5rs"><a href="/conformance/" aria-current="page" class="astro-nen7h5rs">Formats</a></li><li class="astro-nen7h5rs"><a href="/corpus/" class="astro-nen7h5rs">Results</a></li><li class="astro-nen7h5rs"><a href="/api-reference/" class="astro-nen7h5rs">API reference</a></li><li class="astro-nen7h5rs"><a href="/deliverables/" class="astro-nen7h5rs">Deliverables</a></li><li class="astro-nen7h5rs"><a href="https://github.com/alexcatdad/eu-einvoice-canonical" class="astro-nen7h5rs">GitHub</a></li></ul></nav><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">Dark</option><option value="light" class="astro-2z5xp7gb">Light</option><option value="auto" selected class="astro-2z5xp7gb">Auto</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></details></div></div><script type="module">for(let e of document.querySelectorAll(`.header`)){let t=e.querySelector(`.site-nav ul`);if(!t)continue;let n=()=>{e.removeAttribute(`data-compact`);let n=t.parentElement;getComputedStyle(n).display!==`none`&&(t.scrollWidth>n.clientWidth+1||e.scrollWidth>e.clientWidth+1)&&e.setAttribute(`data-compact`,``)};new ResizeObserver(n).observe(e),new MutationObserver(n).observe(t,{subtree:!0,childList:!0,characterData:!0}),n()}for(let e of document.querySelectorAll(`details.site-menu`))document.addEventListener(`click`,t=>{e.open&&!e.contains(t.target)&&(e.open=!1)}),e.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())});
+//# sourceMappingURL=Header.astro_astro_type_script_index_0_lang.DOkP5BT4.js.map</script></header><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});
+//# sourceMappingURL=Page.astro_astro_type_script_index_0_lang.DC4zszI0.js.map</script><div class="lg:sl-flex astro-lrzkfocr"><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-u72m6wot">Conformance checklist</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><p class="lede">Where every format in the registry stands, generated from the code and the test fixtures on each build. <a href="/">Back to the converter</a>.</p>
+<div class="checklist">
+  <section class="coverage" aria-labelledby="coverage-title">
+  <h2 id="coverage-title">What it reads, country by country</h2>
+  <p>Every EU country also sends Peppol BIS Billing 3.0, which converts fully. The tiles show each country's own formats; each one links to its page.</p>
+  <ul class="legend"><li><span class="swatch converts" aria-hidden="true"></span>Converted to canonical JSON</li><li><span class="swatch identifies" aria-hidden="true"></span>Identified; parser still to come</li></ul>
+  <ul class="countries"><li class="country"><p class="country-name"><span class="cc">AT</span>Austria</p><ul><li class="fmt converts"><a href="/docs/formats/ebinterface/" title="Austrian format. 3.0-6.1 parsed; the government portal accepts 4.3-6.1 (4.0-4.2 retired in 2022); 7.0 announced for Q4 2026.">ebInterface<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt identifies"><a href="/docs/formats/ebinterface-2/" title="ebInterface 2.0-2.2 (namespaced). Detected and reported as unsupported: no public sample beyond schema-generated instances. 1.0 has no namespace, and a bare Invoice root is not claimed.">ebInterface 2<span class="visually-hidden">, identified, parser still to come</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">BE</span>Belgium</p><ul><li class="fmt converts"><a href="/docs/formats/ubl-be/" title="Belgian EN 16931 extension used before the Peppol BIS 3 B2B mandate.">UBL.BE<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">BG</span>Bulgaria</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">HR</span>Croatia</p><ul><li class="fmt converts"><a href="/docs/formats/hr-cius/" title="Croatian CIUS + HR extensions, mandatory B2B and B2G since 1 Jan 2026. OIB uses EAS 9934. The official spec spells the identifier inconsistently, so the rule only looks for urn:mfin.gov.">HR-CIUS<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">CY</span>Cyprus</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">CZ</span>Czechia</p><ul><li class="fmt converts"><a href="/docs/formats/isdoc/" title="Czech format. .isdoc is XML; .isdocx is a ZIP with the XML and attachments.">ISDOC<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">DK</span>Denmark</p><ul><li class="fmt converts"><a href="/docs/formats/oioubl-3/" title="Danish UBL 2.1 profile aligned with Peppol BIS 3.">OIOUBL 3<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/oioubl-2/" title="Danish profile on UBL 2.0 (same namespaces as UBL 2.1). Still widely sent via NemHandel.">OIOUBL 2<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">EE</span>Estonia</p><ul><li class="fmt converts"><a href="/docs/formats/e-arve/" title="No namespace. One file can hold several invoices. Header/Version is &quot;1.2&quot; even for 1.2.EN.">e-arve<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">FI</span>Finland</p><ul><li class="fmt converts"><a href="/docs/formats/finvoice/" title="Finnish bank-network format. No namespace. Usually shipped after a SOAP envelope in the same file; often ISO-8859-15.">Finvoice<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/teappsxml/" title="Finnish operator format (TietoEVRY).">TEAPPSXML<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">FR</span>France</p><ul><li class="fmt converts"><a href="/docs/formats/fr-ctc-ubl/" title="French reform (XP Z12-012), receiving obligation from 1 Sep 2026. EXTENDED-CTC-FR identifier is urn.cpro.gouv.fr:1p0:extended-ctc-fr; plain EN16931 French invoices fall through to en16931-ubl.">France CTC UBL<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/fr-ctc-cii/" title="French reform uses CII D22B. Guideline ID is urn.cpro.gouv.fr:1p0:extended-ctc-fr.">France CTC CII<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/facturx/" title="Hybrid PDF/A-3 + CII. MINIMUM and BASIC WL carry no lines and are not valid e-invoices in DE; France accepts BASIC WL until Sep 2027. The EN 16931 profile uses the plain EN identifier.">Factur-X / ZUGFeRD 2<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">DE</span>Germany</p><ul><li class="fmt converts"><a href="/docs/formats/xrechnung-ubl/" title="German CIUS. B2G mandatory; B2B receiving obligation since 1 Jan 2025. BT-10 carries the Leitweg-ID.">XRechnung UBL<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/xrechnung-cii/" title="German CIUS in CII syntax.">XRechnung CII<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/facturx/" title="Hybrid PDF/A-3 + CII. MINIMUM and BASIC WL carry no lines and are not valid e-invoices in DE; France accepts BASIC WL until Sep 2027. The EN 16931 profile uses the plain EN identifier.">Factur-X / ZUGFeRD 2<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/zugferd-1/" title="CII D13B-era CrossIndustryDocument, usually inside a PDF (ZUGFeRD-invoice.xml).">ZUGFeRD 1<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">GR</span>Greece</p><ul><li class="fmt converts"><a href="/docs/formats/gr-mydata/" title="AADE myDATA document (InvoicesDoc, or the RequestedDoc wrapper that the AADE retrieval services return; namespace http://www.aade.gr/myDATA/invoice/v1.0 in the AADE XSD; checked against AADE's published InvoicesDoc schema and sample XML). One file can hold several invoices. Greek B2B mandate phases from Feb 2026 (large) and Oct 2026 (others). Greek EN 16931 invoices are detected by the UBL/CII rules; this rule is for raw myDATA files.">myDATA<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">HU</span>Hungary</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">IE</span>Ireland</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">IT</span>Italy</p><ul><li class="fmt converts"><a href="/docs/formats/fatturapa/" title="All Italian domestic B2B/B2G invoices go through SdI. Often a CAdES .p7m; one file can hold several invoices (lotto). IdentificativoSdI comes from the SdI metadata file, not the invoice. Child elements are unqualified (no namespace), so match them by local name.">FatturaPA<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/fatturapa-semplificata/" title="Simplified invoice (FSM10) for small amounts.">FatturaPA simplified<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">LV</span>Latvia</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">LT</span>Lithuania</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">LU</span>Luxembourg</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">MT</span>Malta</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">NL</span>Netherlands</p><ul><li class="fmt converts"><a href="/docs/formats/nlcius-ubl/" title="Dutch CIUS (SI-UBL 2.0). Also sent with the G-account extension.">NLCIUS UBL<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/nlcius-cii/" title="Dutch CIUS in CII syntax.">NLCIUS CII<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">PL</span>Poland</p><ul><li class="fmt converts"><a href="/docs/formats/pl-pef/" title="Public-procurement invoices via PEF (efaktura.gov.pl). Detected by the efaktura.gov.pl extension in the CustomizationID.">PEF<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt converts"><a href="/docs/formats/ksef/" title="Mandatory structured invoice in Poland (large taxpayers from 1 Feb 2026, others from 1 Apr 2026). The KSeF number is assigned by KSeF and comes from the download metadata, not the XML.">KSeF<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">PT</span>Portugal</p><ul><li class="fmt converts"><a href="/docs/formats/cius-pt/" title="Portuguese CIUS for public procurement. Carries ATCUD.">CIUS-PT<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">RO</span>Romania</p><ul><li class="fmt converts"><a href="/docs/formats/cius-ro/" title="Downloaded from ANAF SPV as a ZIP holding the invoice and a detached XMLDSig signature file.">CIUS-RO<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">SK</span>Slovakia</p><ul><li class="fmt converts"><a href="/docs/formats/peppol-bis3/">Peppol BIS 3</a></li></ul></li><li class="country"><p class="country-name"><span class="cc">SI</span>Slovenia</p><ul><li class="fmt converts"><a href="/docs/formats/eslog-2/" title="Slovenian EN 16931-aligned format with EDIFACT-style segment names. B2B mandatory from 1 Jan 2028.">eSLOG 2.0<span class="visually-hidden">, converted to canonical JSON</span></a></li><li class="fmt identifies"><a href="/docs/formats/eslog-1/" title="Pre-EN Slovenian format (simple invoice, root IzdaniRacunEnostavni, no namespace).">eSLOG 1.6<span class="visually-hidden">, identified, parser still to come</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">ES</span>Spain</p><ul><li class="fmt converts"><a href="/docs/formats/facturae/" title="Spanish format, mandatory for B2G via FACe; one of the formats allowed under the approved B2B decree. XAdES-signed (.xsig). A file can be a batch (Modality L).">Facturae<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">SE</span>Sweden</p><ul><li class="fmt converts"><a href="/docs/formats/svefaktura-1/" title="Withdrawn by SFTI in 2021 but still used B2B via operators.">Svefaktura 1.0<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li></ul>
+  <h3 id="world-title">Beyond the EU</h3>
+  <p>Peppol PINT jurisdictions and Saudi ZATCA, mapped on top of the UBL parser. The PINT Schematron is not bundled, so these get the UBL schema check only.</p>
+  <ul class="countries" aria-labelledby="world-title"><li class="country"><p class="country-name"><span class="cc">AU</span>Australia</p><ul><li class="fmt converts"><a href="/docs/formats/pint-aunz/" title="One specification for both countries; billing and self-billing. ABN (EAS 0151) or NZBN (EAS 0088) as party identifier, GST as a VAT-like scheme. The older Peppol BIS Billing International A-NZ identifier is detected as peppol-pint.">PINT A-NZ<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">JP</span>Japan</p><ul><li class="fmt converts"><a href="/docs/formats/pint-jp/" title="Japanese qualified invoice (Peppol e-invoice, from Oct 2023). The seller T-number registration is the tax identifier (scheme VAT). The variant for businesses not registered for the qualified invoice system (nontaxinvoice-1@jp-1) is detected as profile non-tax-registered.">PINT JP<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">MY</span>Malaysia</p><ul><li class="fmt converts"><a href="/docs/formats/pint-my/" title="Aligned with LHDN MyInvois. TIN travels in a tax scheme named GST, SST registration in VAT; MSIC code on the seller.">PINT MY<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">NZ</span>New Zealand</p><ul><li class="fmt converts"><a href="/docs/formats/pint-aunz/" title="One specification for both countries; billing and self-billing. ABN (EAS 0151) or NZBN (EAS 0088) as party identifier, GST as a VAT-like scheme. The older Peppol BIS Billing International A-NZ identifier is detected as peppol-pint.">PINT A-NZ<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">OM</span>Oman</p><ul><li class="fmt converts"><a href="/docs/formats/pint-om/" title="Oman e-invoicing (Peppol PINT OM). Detected and parsed as plain UBL; no Oman-specific fields are mapped.">PINT OM<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">SA</span>Saudi Arabia</p><ul><li class="fmt converts"><a href="/docs/formats/zatca-ubl/" title="FATOORA phase 2: standard (B2B/B2G, cleared) and simplified (B2C, reported) tax invoices, signed with XAdES in UBLExtensions. Detected by ProfileID reporting:1.0 (or clearance:1.0).">ZATCA UBL<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">SG</span>Singapore</p><ul><li class="fmt converts"><a href="/docs/formats/pint-sg/" title="InvoiceNow (IMDA). GST is carried as a VAT-like tax scheme; seller and buyer UEN in the endpoint (EAS 0195).">PINT SG<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li><li class="country"><p class="country-name"><span class="cc">AE</span>United Arab Emirates</p><ul><li class="fmt converts"><a href="/docs/formats/pint-ae/" title="UAE e-invoicing (five-corner model). Eight transaction-type flags in ProfileExecutionID; TIN as endpoint (EAS 0235).">PINT AE<span class="visually-hidden">, converted to canonical JSON</span></a></li></ul></li></ul>
+</section>
+  <h2 id="checklist-title">Checklist by format</h2>
+  <ul class="checklist-summary"><li>44 of 46 formats have a parser; 44 convert at least one fixture, 21 of them from a real public sample.</li><li>0 formats have a parser but no fixture that exercises it, and 1 have no fixture at all.</li><li>2 detection rules are unverified. 25 formats select at least one distributed validation bundle for the checked-in source fixtures.</li><li>Validation lists distributed bundles selected for observed fixture versions and profiles, not all versions of a format. Required layers with unsupported selectors or undistributed artifacts are reported separately. Selection is not proof that a fixture passes validation.</li></ul>
+  <div class="table-scroll" tabindex="0">
+  <table class="conformance">
+    <thead><tr><th scope="col">Format</th><th scope="col">Countries</th><th scope="col">Detection rule</th><th scope="col" class="num">Fixtures detected</th><th scope="col">Parser</th><th scope="col" class="num">Fixtures converted</th><th scope="col" class="num">Real samples converted</th><th scope="col">Mapping source</th><th scope="col">Validation</th></tr></thead>
+    <tbody><tr>
+      <th scope="row">XRechnung (UBL)<span class="sub">xrechnung-ubl</span></th>
+      <td>DE</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="">profile (xrechnung-3.0.2-ubl), schema (xsd-ubl-2.1), semantic (en16931-ubl-1.3.17)</td>
+    </tr><tr>
+      <th scope="row">NLCIUS (UBL)<span class="sub">nlcius-ubl</span></th>
+      <td>NL</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="">profile (nlcius-ubl-2.0.3.13), schema (xsd-ubl-2.1), semantic (en16931-ubl-1.3.16)</td>
+    </tr><tr>
+      <th scope="row">RO e-Factura (CIUS-RO)<span class="sub">cius-ro</span></th>
+      <td>RO</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="">profile (cius-ro-ubl-1.0.9), schema (xsd-ubl-2.1)</td>
+    </tr><tr>
+      <th scope="row">CIUS-PT<span class="sub">cius-pt</span></th>
+      <td>PT</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">semantic (en16931-ubl-1.3.17)<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">HR-CIUS (Fiskalizacija 2.0)<span class="sub">hr-cius</span></th>
+      <td>HR</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="">profile (hr-cius-ext-ubl-20260313), schema (xsd-hr-cius-ubl-20260415), semantic (en16931-ubl-1.3.17)</td>
+    </tr><tr>
+      <th scope="row">France CTC (UBL)<span class="sub">fr-ctc-ubl</span></th>
+      <td>FR</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">OIOUBL 3.0<span class="sub">oioubl-3</span></th>
+      <td>DK</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="">profile (oioubl3-invoice-3.2.4), schema (xsd-ubl-2.1), semantic (oioubl3-en16931-invoice-3.2.4)</td>
+    </tr><tr>
+      <th scope="row">Poland PEF (Peppol BIS 3 + PL extension)<span class="sub">pl-pef</span></th>
+      <td>PL</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">schema (xsd-ubl-2.1), semantic (en16931-ubl-1.3.17)<span class="sub">Missing required: profile</span></td>
+    </tr><tr>
+      <th scope="row">Peppol BIS Billing 3.0<span class="sub">peppol-bis3</span></th>
+      <td>EU</td>
+      <td class="">current</td>
+      <td class="num good">4</td>
+      <td class="good">yes</td>
+      <td class="num good">4</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">schema (xsd-ubl-2.1), semantic (en16931-ubl-1.3.16)<span class="sub">Missing required: profile (peppol-bis3-3.0.21-ubl: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol BIS Self-Billing 3.0<span class="sub">peppol-bis3-selfbilling</span></th>
+      <td>EU</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT Singapore (InvoiceNow)<span class="sub">pint-sg</span></th>
+      <td>SG</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac), PINT SG (GST as VAT-like scheme, UEN EAS 0195)</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (pint-sg-1.4.1: selected but not distributed), semantic (pint-shared-1.1.3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT Australia and New Zealand<span class="sub">pint-aunz</span></th>
+      <td>AU, NZ</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num gap">0</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac), PINT A-NZ (ABN EAS 0151, NZBN EAS 0088, GST scheme); stored under extensions.au or extensions.nz</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (pint-aunz-1.1.3: selected but not distributed), profile (pint-aunz-sb-1.1.3: selected but not distributed), semantic (pint-aunz-sb-shared-1.1.3: selected but not distributed), semantic (pint-shared-1.1.3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT Japan<span class="sub">pint-jp</span></th>
+      <td>JP</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num gap">0</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac), PINT JP and the non-tax-registered variant (qualified invoice issuer number T + 13 digits)</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (pint-jp-1.1.3: selected but not distributed), profile (pint-jp-ntr-1.1.3: selected but not distributed), semantic (pint-jp-ntr-shared-1.1.3: selected but not distributed), semantic (pint-shared-1.1.3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT Malaysia (MyInvois)<span class="sub">pint-my</span></th>
+      <td>MY</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac), PINT MY (TIN in the GST scheme, SST in VAT, MSIC code, LHDN references)</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (pint-my-1.3.1: selected but not distributed), semantic (pint-shared-1.1.3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT United Arab Emirates<span class="sub">pint-ae</span></th>
+      <td>AE</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac), PINT AE (eight transaction-type flags in ProfileExecutionID, TIN EAS 0235)</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (pint-ae-1.0.4: selected but not distributed), semantic (pint-ae-shared-1.0.4: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT Oman<span class="sub">pint-om</span></th>
+      <td>OM</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac), PINT OM: detected only, parsed as plain UBL</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (pint-om-1.0.1: selected but not distributed), semantic (pint-shared-1.1.3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT EU<span class="sub">pint-eu</span></th>
+      <td>EU</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac), PINT EU: parsed as plain UBL</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (pint-eu-1.1.1: selected but not distributed), semantic (pint-shared-1.1.3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Peppol PINT (base and other jurisdictions)<span class="sub">peppol-pint</span></th>
+      <td>EU</td>
+      <td class="">current</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">3</td>
+      <td class="num good">2</td>
+      <td class="">Peppol PINT specification pages (docs.peppol.eu/poac): PINT base and older BIS Billing International identifiers; common part from the EN 16931 UBL binding</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile, schema, semantic (pint-shared-1.1.3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Saudi ZATCA e-invoice (UBL, KSA profile)<span class="sub">zatca-ubl</span></th>
+      <td>SA</td>
+      <td class="">current</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">3</td>
+      <td class="num good">3</td>
+      <td class="">ZATCA E-Invoicing Detailed Technical Guidelines and XML Implementation Standard (zatca.gov.sa): InvoiceTypeCode/@name NNPNESB, ICV/PIH/QR references, XAdES invoice hash, QR TLV tags 1-9</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">UBL.BE<span class="sub">ubl-be</span></th>
+      <td>BE</td>
+      <td class="">legacy</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">EN 16931 (UBL), no CIUS<span class="sub">en16931-ubl</span></th>
+      <td>EU</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num good">2</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">schema (xsd-ubl-2.1), semantic (en16931-ubl-1.3.17)<span class="sub">Missing required: schema, semantic</span></td>
+    </tr><tr>
+      <th scope="row">Peppol BIS 2 / CEN BII (incl. Svefaktura BIS 5A, EHF 2)<span class="sub">peppol-bis2</span></th>
+      <td>EU</td>
+      <td class="">legacy</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">schema (xsd-ubl-2.1)<span class="sub">Missing required: profile (peppol-bis2-invoice-3.7.0: selected but not distributed), semantic (peppol-bis2-bii-invoice-3.7.0: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">OIOUBL 2.x<span class="sub">oioubl-2</span></th>
+      <td>DK</td>
+      <td class="">legacy</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">3</td>
+      <td class="num good">2</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">schema (xsd-ubl-2.0), schema (xsd-ubl-2.1)<span class="sub">Missing required: profile, profile (oioubl-2.02-invoice-1.11.1: selected but not distributed), profile (oioubl2-creditnote-1.15.2: selected but not distributed), schema</span></td>
+    </tr><tr>
+      <th scope="row">UBL 2.x invoice, unknown profile<span class="sub">ubl-unknown</span></th>
+      <td>EU</td>
+      <td class="gap">unverified</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">XRechnung (CII)<span class="sub">xrechnung-cii</span></th>
+      <td>DE</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung</td>
+      <td class="">profile (xrechnung-3.0.2-cii), schema (xsd-cii-d16b), semantic (en16931-cii-1.3.17)</td>
+    </tr><tr>
+      <th scope="row">NLCIUS (CII)<span class="sub">nlcius-cii</span></th>
+      <td>NL</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung</td>
+      <td class="">profile (nlcius-cii-1.0.3.13), schema (xsd-cii-d16b), semantic (en16931-cii-1.3.16)</td>
+    </tr><tr>
+      <th scope="row">France CTC (CII / Factur-X EXTENDED-CTC-FR)<span class="sub">fr-ctc-cii</span></th>
+      <td>FR</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">Factur-X / ZUGFeRD 2.x<span class="sub">facturx</span></th>
+      <td>DE, FR</td>
+      <td class="">current</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">3</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">EN 16931 (CII), no CIUS<span class="sub">en16931-cii</span></th>
+      <td>EU</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num good">1</td>
+      <td class="">EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung</td>
+      <td class="gap">semantic (en16931-cii-1.3.17)<span class="sub">Missing required: schema</span></td>
+    </tr><tr>
+      <th scope="row">CII invoice, unknown profile<span class="sub">cii-unknown</span></th>
+      <td>EU</td>
+      <td class="gap">unverified</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">ZUGFeRD 1.0<span class="sub">zugferd-1</span></th>
+      <td>DE</td>
+      <td class="">legacy</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">3</td>
+      <td class="num good">2</td>
+      <td class="">ZUGFeRD 1.0 (FeRD) CrossIndustryDocument syntax, urn:ferd:CrossIndustryDocument:invoice:1p0; no mapping document cited in the parser</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: schema</span></td>
+    </tr><tr>
+      <th scope="row">FatturaPA<span class="sub">fatturapa</span></th>
+      <td>IT</td>
+      <td class="">current</td>
+      <td class="num good">10</td>
+      <td class="good">yes</td>
+      <td class="num good">10</td>
+      <td class="num good">5</td>
+      <td class="">FatturaPA 1.2.x (FPR12/FPA12) and FSM10 semplificata schemas (Agenzia delle Entrate); no mapping document cited in the parser</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-fatturapa-1.2.2: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">FatturaPA semplificata<span class="sub">fatturapa-semplificata</span></th>
+      <td>IT</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">FatturaPA 1.2.x (FPR12/FPA12) and FSM10 semplificata schemas (Agenzia delle Entrate); no mapping document cited in the parser</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-fatturapa-semplificata-1.0: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">KSeF FA(2)/FA(3)/FA_RR<span class="sub">ksef</span></th>
+      <td>PL</td>
+      <td class="">current</td>
+      <td class="num good">7</td>
+      <td class="good">yes</td>
+      <td class="num good">7</td>
+      <td class="num good">2</td>
+      <td class="">Ministry of Finance KSeF schemas FA(2), FA(3), FA_RR(1) (crd.gov.pl/wzor/...) and the KSeF documentation (CIRFMF/ksef-docs)</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-ksef-fa-rr: selected but not distributed), schema (xsd-ksef-fa3: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Facturae<span class="sub">facturae</span></th>
+      <td>ES</td>
+      <td class="">current</td>
+      <td class="num good">5</td>
+      <td class="good">yes</td>
+      <td class="num good">4</td>
+      <td class="num gap">0</td>
+      <td class="">Facturae 3.2 / 3.2.1 / 3.2.2 schemas (Spain); no mapping document cited in the parser</td>
+      <td class="gap">schema (xsd-facturae-3.2.2)<span class="sub">Missing required: profile</span></td>
+    </tr><tr>
+      <th scope="row">ISDOC<span class="sub">isdoc</span></th>
+      <td>CZ</td>
+      <td class="">current</td>
+      <td class="num good">5</td>
+      <td class="good">yes</td>
+      <td class="num good">5</td>
+      <td class="num good">3</td>
+      <td class="">ISDOC 5.2 to 6.x schema (isdoc.cz); no mapping document cited in the parser</td>
+      <td class="gap">schema (xsd-isdoc-6.0.1), schema (xsd-isdoc-6.0.2)<span class="sub">Missing required: profile (isdoc-6.0.1-rules: selected but not distributed), profile (isdoc-6.0.2-rules: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">ebInterface<span class="sub">ebinterface</span></th>
+      <td>AT</td>
+      <td class="">current</td>
+      <td class="num good">7</td>
+      <td class="good">yes</td>
+      <td class="num good">6</td>
+      <td class="num good">4</td>
+      <td class="">ebInterface 3.0 to 6.1 schemas (ebinterface.at; 3.0 to 4.2 as shipped in phax/ph-ebinterface); no mapping document cited in the parser</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-ebinterface-3.0: selected but not distributed), schema (xsd-ebinterface-4.0: selected but not distributed), schema (xsd-ebinterface-4.1: selected but not distributed), schema (xsd-ebinterface-4.3: selected but not distributed), schema (xsd-ebinterface-6.1: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">ebInterface 2.x<span class="sub">ebinterface-2</span></th>
+      <td>AT</td>
+      <td class="">legacy</td>
+      <td class="num gap">0</td>
+      <td class="gap">not yet</td>
+      <td class="num">—</td>
+      <td class="num">—</td>
+      <td class="">Not mapped: the ebinterface parser reads 3.0 to 6.1; versions 2.0-2.2 are reported as unsupported (1.0 has no namespace and is not detected)</td>
+      <td class="">No selected bundle</td>
+    </tr><tr>
+      <th scope="row">Finvoice<span class="sub">finvoice</span></th>
+      <td>FI</td>
+      <td class="">current</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">3</td>
+      <td class="num good">1</td>
+      <td class="">Finvoice 3.0 mapping onto EN 16931 (Finnish Federation of Financial Services)</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-finvoice-3.0: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">TEAPPSXML<span class="sub">teappsxml</span></th>
+      <td>FI</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">TEAPPSXML v.3.0 Implementation Guide and 'Empty INVOICES-structure with explanations' (Tieto)</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-teappsxml-3.0: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Estonian e-invoice (e-arve)<span class="sub">e-arve</span></th>
+      <td>EE</td>
+      <td class="">current</td>
+      <td class="num good">2</td>
+      <td class="good">yes</td>
+      <td class="num good">1</td>
+      <td class="num gap">0</td>
+      <td class="">Estonian e-invoice (e-arve) 1.2 / 1.2.EN; no mapping document cited in the parser</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema</span></td>
+    </tr><tr>
+      <th scope="row">eSLOG 2.0<span class="sub">eslog-2</span></th>
+      <td>SI</td>
+      <td class="">current</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">2</td>
+      <td class="num gap">0</td>
+      <td class="">e-SLOG 2.0 Electronic Invoice, Part 2: Document Composition (April 2018)</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-eslog-2.0: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">eSLOG 1.6<span class="sub">eslog-1</span></th>
+      <td>SI</td>
+      <td class="">current</td>
+      <td class="num good">1</td>
+      <td class="gap">not yet</td>
+      <td class="num">—</td>
+      <td class="num">—</td>
+      <td class="">Not mapped: the eslog parser reads eSLOG 2.0 only</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: schema</span></td>
+    </tr><tr>
+      <th scope="row">Svefaktura 1.0<span class="sub">svefaktura-1</span></th>
+      <td>SE</td>
+      <td class="">legacy</td>
+      <td class="num good">3</td>
+      <td class="good">yes</td>
+      <td class="num good">3</td>
+      <td class="num gap">0</td>
+      <td class="">SFTI, Mapping of Svefaktura 1.0 onto EN 16931-1, v1.4</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile (svefaktura-1.0-rules-20161025: selected but not distributed), schema (xsd-svefaktura-1.0-20081227: selected but not distributed)</span></td>
+    </tr><tr>
+      <th scope="row">Greece myDATA invoice XML<span class="sub">gr-mydata</span></th>
+      <td>GR</td>
+      <td class="">current</td>
+      <td class="num good">4</td>
+      <td class="good">yes</td>
+      <td class="num good">4</td>
+      <td class="num good">3</td>
+      <td class="">AADE myDATA InvoicesDoc XSD, invoice namespace v1.0 and income/expenses classification v1.0</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: schema</span></td>
+    </tr><tr>
+      <th scope="row">Mexico CFDI 3.3 / 4.0<span class="sub">mx-cfdi</span></th>
+      <td>MX</td>
+      <td class="">current</td>
+      <td class="num good">5</td>
+      <td class="good">yes</td>
+      <td class="num good">5</td>
+      <td class="num good">1</td>
+      <td class="">SAT Anexo 20 and the CFDI schemas cfdv40.xsd / cfdv33.xsd (sat.gob.mx/sitio_internet/cfd), with the TimbreFiscalDigital 1.1 stamp</td>
+      <td class="gap">No selected bundle<span class="sub">Missing required: profile, schema (xsd-cfdi-3.3: selected but not distributed), schema (xsd-cfdi-4.0: selected but not distributed)</span></td>
+    </tr></tbody>
+  </table>
+  </div>
+  <p class="wrappers">Generated 2026-12-28 by <code>scripts/conformance.ts</code>. Hand-maintained facts (which fixtures are real public samples, mapping sources) live in <code>conformance/notes.json</code>.</p>
+  <section class="performance">
+  <h2>Performance</h2>
+  <p class="wrappers">Documents converted per second by <code>convert()</code> on bun 1.4.2 (darwin-arm64), measured 2026-10-16; peak memory is the resident set of a fresh process that converts the file once. Numbers depend on the machine; the CI gate compares ratios to a calibration loop, not these figures.</p>
+  <div class="table-scroll" tabindex="0">
+  <table class="conformance">
+    <thead><tr><th scope="col">Case</th><th scope="col" class="num">Input</th><th scope="col" class="num">Documents/s</th><th scope="col" class="num">Peak memory</th></tr></thead>
+    <tbody><tr><th scope="row">Peppol BIS 3 invoice (UBL)</th><td class="num">11.6 KB</td><td class="num">1460</td><td class="num">46 MB</td></tr><tr><th scope="row">XRechnung (CII)</th><td class="num">8.5 KB</td><td class="num">2331</td><td class="num">42 MB</td></tr><tr><th scope="row">FatturaPA</th><td class="num">5.2 KB</td><td class="num">2795</td><td class="num">42 MB</td></tr><tr><th scope="row">KSeF FA(3)</th><td class="num">1.0 KB</td><td class="num">5958</td><td class="num">39 MB</td></tr><tr><th scope="row">Factur-X PDF/A-3</th><td class="num">37.0 KB</td><td class="num">943</td><td class="num">56 MB</td></tr><tr><th scope="row">FatturaPA in CAdES .p7m</th><td class="num">5.2 KB</td><td class="num">526</td><td class="num">55 MB</td></tr><tr><th scope="row">ZIP archive</th><td class="num">23.9 KB</td><td class="num">879</td><td class="num">54 MB</td></tr><tr><th scope="row">UBL with relations and provenance</th><td class="num">11.6 KB</td><td class="num">1242</td><td class="num">46 MB</td></tr><tr><th scope="row">UBL with XSD and Schematron validation</th><td class="num">11.6 KB</td><td class="num">7.74</td><td class="num">337 MB</td></tr><tr><th scope="row">Generated invoice, 1,000 lines</th><td class="num">724.3 KB</td><td class="num">16</td><td class="num">105 MB</td></tr><tr><th scope="row">Generated invoice, 10,000 lines</th><td class="num">7217.8 KB</td><td class="num">1.70</td><td class="num">517 MB</td></tr><tr><th scope="row">Invoice with a 20 MB attachment</th><td class="num">27677.9 KB</td><td class="num">6.29</td><td class="num">303 MB</td></tr></tbody>
+  </table>
+  </div>
+  <p class="wrappers">Browser converter: 879.4 KB of JavaScript loaded up front, 1784.0 KB with everything it can load later (the PDF and CMS chunks load only when a file needs them, the other languages when chosen). Full results: <code>bench/results.md</code>.</p>
+</section>
+</div></div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/problems/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Error types</span></span></a><a href="/corpus/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Real-world results</span></span></a></div></footer><div class="site-footer astro-jo6i4kqk"><p class="colophon astro-jo6i4kqk">Open source (0BSD), built on the <a href="https://github.com/alexcatdad/eu-einvoice-canonical">eu-einvoice-canonical</a> library. No analytics and no cookies: the only outside requests are the fonts and the language models you switch on.</p><ul class="footer-links astro-jo6i4kqk"><li class="astro-jo6i4kqk"><a href="/" class="astro-jo6i4kqk">Converter</a></li><li class="astro-jo6i4kqk"><a href="/docs/" class="astro-jo6i4kqk">Docs</a></li><li class="astro-jo6i4kqk"><a href="/docs/line-roles-and-relations/" class="astro-jo6i4kqk">How line relations work</a></li><li class="astro-jo6i4kqk"><a href="/eval/" class="astro-jo6i4kqk">Line labelling evaluation</a></li><li class="astro-jo6i4kqk"><a href="/conformance/" class="astro-jo6i4kqk">Formats</a></li><li class="astro-jo6i4kqk"><a href="/corpus/" class="astro-jo6i4kqk">Results</a></li><li class="astro-jo6i4kqk"><a href="/api-reference/" class="astro-jo6i4kqk">API reference</a></li><li class="astro-jo6i4kqk"><a href="/api/" class="astro-jo6i4kqk">TypeScript API</a></li><li class="astro-jo6i4kqk"><a href="/deliverables/" class="astro-jo6i4kqk">Deliverables</a></li><li class="astro-jo6i4kqk"><a href="/llms.txt" class="astro-jo6i4kqk">llms.txt</a></li><li class="astro-jo6i4kqk"><a href="https://github.com/alexcatdad/eu-einvoice-canonical" class="astro-jo6i4kqk">GitHub</a></li></ul></div></div></div></main></div></div></div></div></body></html>

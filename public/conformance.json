@@ -1,0 +1,847 @@
+{
+  "generatedAt": "2026-12-28T16:08:42.130Z",
+  "totals": {
+    "formats": 46,
+    "withParser": 44,
+    "converting": 44,
+    "realSample": 21,
+    "unverified": 2,
+    "noFixture": 1,
+    "untestedParser": 0,
+    "validated": 25
+  },
+  "rows": [
+    {
+      "id": "xrechnung-ubl",
+      "name": "XRechnung (UBL)",
+      "family": "ubl",
+      "countries": "DE",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "profile (xrechnung-3.0.2-ubl)",
+        "schema (xsd-ubl-2.1)",
+        "semantic (en16931-ubl-1.3.17)"
+      ],
+      "validationGaps": []
+    },
+    {
+      "id": "nlcius-ubl",
+      "name": "NLCIUS (UBL)",
+      "family": "ubl",
+      "countries": "NL",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "profile (nlcius-ubl-2.0.3.13)",
+        "schema (xsd-ubl-2.1)",
+        "semantic (en16931-ubl-1.3.16)"
+      ],
+      "validationGaps": []
+    },
+    {
+      "id": "cius-ro",
+      "name": "RO e-Factura (CIUS-RO)",
+      "family": "ubl",
+      "countries": "RO",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "profile (cius-ro-ubl-1.0.9)",
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": []
+    },
+    {
+      "id": "cius-pt",
+      "name": "CIUS-PT",
+      "family": "ubl",
+      "countries": "PT",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "semantic (en16931-ubl-1.3.17)"
+      ],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "hr-cius",
+      "name": "HR-CIUS (Fiskalizacija 2.0)",
+      "family": "ubl",
+      "countries": "HR",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "profile (hr-cius-ext-ubl-20260313)",
+        "schema (xsd-hr-cius-ubl-20260415)",
+        "semantic (en16931-ubl-1.3.17)"
+      ],
+      "validationGaps": []
+    },
+    {
+      "id": "fr-ctc-ubl",
+      "name": "France CTC (UBL)",
+      "family": "ubl",
+      "countries": "FR",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "oioubl-3",
+      "name": "OIOUBL 3.0",
+      "family": "ubl",
+      "countries": "DK",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "profile (oioubl3-invoice-3.2.4)",
+        "schema (xsd-ubl-2.1)",
+        "semantic (oioubl3-en16931-invoice-3.2.4)"
+      ],
+      "validationGaps": []
+    },
+    {
+      "id": "pl-pef",
+      "name": "Poland PEF (Peppol BIS 3 + PL extension)",
+      "family": "ubl",
+      "countries": "PL",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "schema (xsd-ubl-2.1)",
+        "semantic (en16931-ubl-1.3.17)"
+      ],
+      "validationGaps": [
+        "profile"
+      ]
+    },
+    {
+      "id": "peppol-bis3",
+      "name": "Peppol BIS Billing 3.0",
+      "family": "ubl",
+      "countries": "EU",
+      "detection": "current",
+      "fixturesDetected": 4,
+      "parser": true,
+      "fixturesConverted": 4,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "schema (xsd-ubl-2.1)",
+        "semantic (en16931-ubl-1.3.16)"
+      ],
+      "validationGaps": [
+        "profile (peppol-bis3-3.0.21-ubl: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "peppol-bis3-selfbilling",
+      "name": "Peppol BIS Self-Billing 3.0",
+      "family": "ubl",
+      "countries": "EU",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "pint-sg",
+      "name": "Peppol PINT Singapore (InvoiceNow)",
+      "family": "ubl",
+      "countries": "SG",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac), PINT SG (GST as VAT-like scheme, UEN EAS 0195)",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (pint-sg-1.4.1: selected but not distributed)",
+        "semantic (pint-shared-1.1.3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "pint-aunz",
+      "name": "Peppol PINT Australia and New Zealand",
+      "family": "ubl",
+      "countries": "AU, NZ",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac), PINT A-NZ (ABN EAS 0151, NZBN EAS 0088, GST scheme); stored under extensions.au or extensions.nz",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (pint-aunz-1.1.3: selected but not distributed)",
+        "profile (pint-aunz-sb-1.1.3: selected but not distributed)",
+        "semantic (pint-aunz-sb-shared-1.1.3: selected but not distributed)",
+        "semantic (pint-shared-1.1.3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "pint-jp",
+      "name": "Peppol PINT Japan",
+      "family": "ubl",
+      "countries": "JP",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac), PINT JP and the non-tax-registered variant (qualified invoice issuer number T + 13 digits)",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (pint-jp-1.1.3: selected but not distributed)",
+        "profile (pint-jp-ntr-1.1.3: selected but not distributed)",
+        "semantic (pint-jp-ntr-shared-1.1.3: selected but not distributed)",
+        "semantic (pint-shared-1.1.3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "pint-my",
+      "name": "Peppol PINT Malaysia (MyInvois)",
+      "family": "ubl",
+      "countries": "MY",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac), PINT MY (TIN in the GST scheme, SST in VAT, MSIC code, LHDN references)",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (pint-my-1.3.1: selected but not distributed)",
+        "semantic (pint-shared-1.1.3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "pint-ae",
+      "name": "Peppol PINT United Arab Emirates",
+      "family": "ubl",
+      "countries": "AE",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac), PINT AE (eight transaction-type flags in ProfileExecutionID, TIN EAS 0235)",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (pint-ae-1.0.4: selected but not distributed)",
+        "semantic (pint-ae-shared-1.0.4: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "pint-om",
+      "name": "Peppol PINT Oman",
+      "family": "ubl",
+      "countries": "OM",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac), PINT OM: detected only, parsed as plain UBL",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (pint-om-1.0.1: selected but not distributed)",
+        "semantic (pint-shared-1.1.3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "pint-eu",
+      "name": "Peppol PINT EU",
+      "family": "ubl",
+      "countries": "EU",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac), PINT EU: parsed as plain UBL",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (pint-eu-1.1.1: selected but not distributed)",
+        "semantic (pint-shared-1.1.3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "peppol-pint",
+      "name": "Peppol PINT (base and other jurisdictions)",
+      "family": "ubl",
+      "countries": "EU",
+      "detection": "current",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 3,
+      "publicSamplesConverted": 2,
+      "mappingSource": "Peppol PINT specification pages (docs.peppol.eu/poac): PINT base and older BIS Billing International identifiers; common part from the EN 16931 UBL binding",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile",
+        "schema",
+        "semantic (pint-shared-1.1.3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "zatca-ubl",
+      "name": "Saudi ZATCA e-invoice (UBL, KSA profile)",
+      "family": "ubl",
+      "countries": "SA",
+      "detection": "current",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 3,
+      "publicSamplesConverted": 3,
+      "mappingSource": "ZATCA E-Invoicing Detailed Technical Guidelines and XML Implementation Standard (zatca.gov.sa): InvoiceTypeCode/@name NNPNESB, ICV/PIH/QR references, XAdES invoice hash, QR TLV tags 1-9",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "ubl-be",
+      "name": "UBL.BE",
+      "family": "ubl",
+      "countries": "BE",
+      "detection": "legacy",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "en16931-ubl",
+      "name": "EN 16931 (UBL), no CIUS",
+      "family": "ubl",
+      "countries": "EU",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 2,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "schema (xsd-ubl-2.1)",
+        "semantic (en16931-ubl-1.3.17)"
+      ],
+      "validationGaps": [
+        "schema",
+        "semantic"
+      ]
+    },
+    {
+      "id": "peppol-bis2",
+      "name": "Peppol BIS 2 / CEN BII (incl. Svefaktura BIS 5A, EHF 2)",
+      "family": "ubl",
+      "countries": "EU",
+      "detection": "legacy",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile (peppol-bis2-invoice-3.7.0: selected but not distributed)",
+        "semantic (peppol-bis2-bii-invoice-3.7.0: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "oioubl-2",
+      "name": "OIOUBL 2.x",
+      "family": "ubl",
+      "countries": "DK",
+      "detection": "legacy",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 3,
+      "publicSamplesConverted": 2,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [
+        "schema (xsd-ubl-2.0)",
+        "schema (xsd-ubl-2.1)"
+      ],
+      "validationGaps": [
+        "profile",
+        "profile (oioubl-2.02-invoice-1.11.1: selected but not distributed)",
+        "profile (oioubl2-creditnote-1.15.2: selected but not distributed)",
+        "schema"
+      ]
+    },
+    {
+      "id": "ubl-unknown",
+      "name": "UBL 2.x invoice, unknown profile",
+      "family": "ubl",
+      "countries": "EU",
+      "detection": "unverified",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-2 (UBL binding) as documented in the Peppol BIS Billing 3.0 syntax pages",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "xrechnung-cii",
+      "name": "XRechnung (CII)",
+      "family": "cii",
+      "countries": "DE",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung",
+      "validation": [
+        "profile (xrechnung-3.0.2-cii)",
+        "schema (xsd-cii-d16b)",
+        "semantic (en16931-cii-1.3.17)"
+      ],
+      "validationGaps": []
+    },
+    {
+      "id": "nlcius-cii",
+      "name": "NLCIUS (CII)",
+      "family": "cii",
+      "countries": "NL",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung",
+      "validation": [
+        "profile (nlcius-cii-1.0.3.13)",
+        "schema (xsd-cii-d16b)",
+        "semantic (en16931-cii-1.3.16)"
+      ],
+      "validationGaps": []
+    },
+    {
+      "id": "fr-ctc-cii",
+      "name": "France CTC (CII / Factur-X EXTENDED-CTC-FR)",
+      "family": "cii",
+      "countries": "FR",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "facturx",
+      "name": "Factur-X / ZUGFeRD 2.x",
+      "family": "cii",
+      "countries": "DE, FR",
+      "detection": "current",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 3,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "en16931-cii",
+      "name": "EN 16931 (CII), no CIUS",
+      "family": "cii",
+      "countries": "EU",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 1,
+      "mappingSource": "EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung",
+      "validation": [
+        "semantic (en16931-cii-1.3.17)"
+      ],
+      "validationGaps": [
+        "schema"
+      ]
+    },
+    {
+      "id": "cii-unknown",
+      "name": "CII invoice, unknown profile",
+      "family": "cii",
+      "countries": "EU",
+      "detection": "unverified",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "EN 16931-3-3 (CII binding) as documented by FNFE-MPE / FeRD for Factur-X and KoSIT for XRechnung",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "zugferd-1",
+      "name": "ZUGFeRD 1.0",
+      "family": "zugferd1",
+      "countries": "DE",
+      "detection": "legacy",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 3,
+      "publicSamplesConverted": 2,
+      "mappingSource": "ZUGFeRD 1.0 (FeRD) CrossIndustryDocument syntax, urn:ferd:CrossIndustryDocument:invoice:1p0; no mapping document cited in the parser",
+      "validation": [],
+      "validationGaps": [
+        "schema"
+      ]
+    },
+    {
+      "id": "fatturapa",
+      "name": "FatturaPA",
+      "family": "fatturapa",
+      "countries": "IT",
+      "detection": "current",
+      "fixturesDetected": 10,
+      "parser": true,
+      "fixturesConverted": 10,
+      "publicSamplesConverted": 5,
+      "mappingSource": "FatturaPA 1.2.x (FPR12/FPA12) and FSM10 semplificata schemas (Agenzia delle Entrate); no mapping document cited in the parser",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-fatturapa-1.2.2: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "fatturapa-semplificata",
+      "name": "FatturaPA semplificata",
+      "family": "fatturapa",
+      "countries": "IT",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "FatturaPA 1.2.x (FPR12/FPA12) and FSM10 semplificata schemas (Agenzia delle Entrate); no mapping document cited in the parser",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-fatturapa-semplificata-1.0: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "ksef",
+      "name": "KSeF FA(2)/FA(3)/FA_RR",
+      "family": "ksef",
+      "countries": "PL",
+      "detection": "current",
+      "fixturesDetected": 7,
+      "parser": true,
+      "fixturesConverted": 7,
+      "publicSamplesConverted": 2,
+      "mappingSource": "Ministry of Finance KSeF schemas FA(2), FA(3), FA_RR(1) (crd.gov.pl/wzor/...) and the KSeF documentation (CIRFMF/ksef-docs)",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-ksef-fa-rr: selected but not distributed)",
+        "schema (xsd-ksef-fa3: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "facturae",
+      "name": "Facturae",
+      "family": "facturae",
+      "countries": "ES",
+      "detection": "current",
+      "fixturesDetected": 5,
+      "parser": true,
+      "fixturesConverted": 4,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Facturae 3.2 / 3.2.1 / 3.2.2 schemas (Spain); no mapping document cited in the parser",
+      "validation": [
+        "schema (xsd-facturae-3.2.2)"
+      ],
+      "validationGaps": [
+        "profile"
+      ]
+    },
+    {
+      "id": "isdoc",
+      "name": "ISDOC",
+      "family": "isdoc",
+      "countries": "CZ",
+      "detection": "current",
+      "fixturesDetected": 5,
+      "parser": true,
+      "fixturesConverted": 5,
+      "publicSamplesConverted": 3,
+      "mappingSource": "ISDOC 5.2 to 6.x schema (isdoc.cz); no mapping document cited in the parser",
+      "validation": [
+        "schema (xsd-isdoc-6.0.1)",
+        "schema (xsd-isdoc-6.0.2)"
+      ],
+      "validationGaps": [
+        "profile (isdoc-6.0.1-rules: selected but not distributed)",
+        "profile (isdoc-6.0.2-rules: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "ebinterface",
+      "name": "ebInterface",
+      "family": "ebinterface",
+      "countries": "AT",
+      "detection": "current",
+      "fixturesDetected": 7,
+      "parser": true,
+      "fixturesConverted": 6,
+      "publicSamplesConverted": 4,
+      "mappingSource": "ebInterface 3.0 to 6.1 schemas (ebinterface.at; 3.0 to 4.2 as shipped in phax/ph-ebinterface); no mapping document cited in the parser",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-ebinterface-3.0: selected but not distributed)",
+        "schema (xsd-ebinterface-4.0: selected but not distributed)",
+        "schema (xsd-ebinterface-4.1: selected but not distributed)",
+        "schema (xsd-ebinterface-4.3: selected but not distributed)",
+        "schema (xsd-ebinterface-6.1: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "ebinterface-2",
+      "name": "ebInterface 2.x",
+      "family": "ebinterface",
+      "countries": "AT",
+      "detection": "legacy",
+      "fixturesDetected": 0,
+      "parser": false,
+      "fixturesConverted": 0,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Not mapped: the ebinterface parser reads 3.0 to 6.1; versions 2.0-2.2 are reported as unsupported (1.0 has no namespace and is not detected)",
+      "validation": [],
+      "validationGaps": []
+    },
+    {
+      "id": "finvoice",
+      "name": "Finvoice",
+      "family": "finvoice",
+      "countries": "FI",
+      "detection": "current",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 3,
+      "publicSamplesConverted": 1,
+      "mappingSource": "Finvoice 3.0 mapping onto EN 16931 (Finnish Federation of Financial Services)",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-finvoice-3.0: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "teappsxml",
+      "name": "TEAPPSXML",
+      "family": "teappsxml",
+      "countries": "FI",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "TEAPPSXML v.3.0 Implementation Guide and 'Empty INVOICES-structure with explanations' (Tieto)",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-teappsxml-3.0: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "e-arve",
+      "name": "Estonian e-invoice (e-arve)",
+      "family": "e-arve",
+      "countries": "EE",
+      "detection": "current",
+      "fixturesDetected": 2,
+      "parser": true,
+      "fixturesConverted": 1,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Estonian e-invoice (e-arve) 1.2 / 1.2.EN; no mapping document cited in the parser",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema"
+      ]
+    },
+    {
+      "id": "eslog-2",
+      "name": "eSLOG 2.0",
+      "family": "eslog",
+      "countries": "SI",
+      "detection": "current",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 2,
+      "publicSamplesConverted": 0,
+      "mappingSource": "e-SLOG 2.0 Electronic Invoice, Part 2: Document Composition (April 2018)",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-eslog-2.0: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "eslog-1",
+      "name": "eSLOG 1.6",
+      "family": "eslog",
+      "countries": "SI",
+      "detection": "current",
+      "fixturesDetected": 1,
+      "parser": false,
+      "fixturesConverted": 0,
+      "publicSamplesConverted": 0,
+      "mappingSource": "Not mapped: the eslog parser reads eSLOG 2.0 only",
+      "validation": [],
+      "validationGaps": [
+        "schema"
+      ]
+    },
+    {
+      "id": "svefaktura-1",
+      "name": "Svefaktura 1.0",
+      "family": "svefaktura",
+      "countries": "SE",
+      "detection": "legacy",
+      "fixturesDetected": 3,
+      "parser": true,
+      "fixturesConverted": 3,
+      "publicSamplesConverted": 0,
+      "mappingSource": "SFTI, Mapping of Svefaktura 1.0 onto EN 16931-1, v1.4",
+      "validation": [],
+      "validationGaps": [
+        "profile (svefaktura-1.0-rules-20161025: selected but not distributed)",
+        "schema (xsd-svefaktura-1.0-20081227: selected but not distributed)"
+      ]
+    },
+    {
+      "id": "gr-mydata",
+      "name": "Greece myDATA invoice XML",
+      "family": "mydata",
+      "countries": "GR",
+      "detection": "current",
+      "fixturesDetected": 4,
+      "parser": true,
+      "fixturesConverted": 4,
+      "publicSamplesConverted": 3,
+      "mappingSource": "AADE myDATA InvoicesDoc XSD, invoice namespace v1.0 and income/expenses classification v1.0",
+      "validation": [],
+      "validationGaps": [
+        "schema"
+      ]
+    },
+    {
+      "id": "mx-cfdi",
+      "name": "Mexico CFDI 3.3 / 4.0",
+      "family": "cfdi",
+      "countries": "MX",
+      "detection": "current",
+      "fixturesDetected": 5,
+      "parser": true,
+      "fixturesConverted": 5,
+      "publicSamplesConverted": 1,
+      "mappingSource": "SAT Anexo 20 and the CFDI schemas cfdv40.xsd / cfdv33.xsd (sat.gob.mx/sitio_internet/cfd), with the TimbreFiscalDigital 1.1 stamp",
+      "validation": [],
+      "validationGaps": [
+        "profile",
+        "schema (xsd-cfdi-3.3: selected but not distributed)",
+        "schema (xsd-cfdi-4.0: selected but not distributed)"
+      ]
+    }
+  ]
+}

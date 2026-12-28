@@ -1,0 +1,2027 @@
+{
+  "generatedAt": "2026-11-16T13:33:17.571Z",
+  "commit": "009ff64d63a5017994ddb4f385c0828bb5381ff6",
+  "pins": [
+    "phive-rules 58e8c8313c31dd818c942cc1e419afab31a4a900 4891 files",
+    "mustangproject 68520f6e03cf1815eb5b22a4ad690d2ffc07eaed 87 files",
+    "xrechnung-testsuite 1ce1dafffd035e5ce59a7ab0d3bf44ac14af16c9 86 files",
+    "peppol-bis-invoice-3 261c458474e27d58a25be629cccac28883171c92 267 files",
+    "France_RFE 97ba0f3d4ef2abed5780e9490d5c3a2be832ab1d 121 files",
+    "en16931-examples 6e35e0ab8b09eb183f7d84b282e24ef95f9f5715 342 files",
+    "zugferd-corpus 82e886fb21369e3e83c1e97170a4ff406deceee7 248 files",
+    "ksef-docs ce3670ea042de380039de4c5849fd6455811b292 37 files",
+    "ksef-client-java dc6cb26c3f879e69439230e930fe96efcf3c9c49 84 files",
+    "ksef-client-csharp a66cbc669814e6c2a615748a13a0a04a650ba04f 59 files",
+    "satcfdi 4150b970a42da47b88fd5fc53edb8585c47092fd 1170 files",
+    "cfdiutils f2a03dc254348a8fb9e50374ecdbe49e7dd43f9b 64 files",
+    "odoo 44675b570a015f69c46f4b7c29f91a7d1fcfb6f5 242 files",
+    "oca-edi 913990dbbaa27b47901c1e43d7d60fe6de78b36a 10 files",
+    "ph-ubl 06c0ea37169703bc512217125d7b0991264cd719 135 files",
+    "ph-cii d367ec9dfc5248e423cdbb1b245e4b026f3a3756 59 files",
+    "ph-ebinterface ec8d3c842c893812dd488db7bf8ff8fc450600d9 62 files",
+    "ebinterface-ubl-mapping 9d20ed9f24c4820fe1fe3dfdfc6b53c91efdf98d 77 files",
+    "ebinterface-web 04ca6d2a7711e95bd093fe69c64da0a3711ebe62 59 files",
+    "isdoc-pdf 96f73f653c0abe5719de51bce41065d70f1418c1 6 files",
+    "isdoc2ubl 4b64a8133036a9de2412e9e5571db29638e03be4 2 files",
+    "facturae-examples a98212adfdceeb5e50c706f4a7b3f26e10480775 10 files",
+    "zatca-php 1fbff0921a7a3ddfa833ba0c5eecace881a515bb 24 files",
+    "gobl-cfdi ff537c9710956c245538768ad5987c023a945475 76 files",
+    "gobl-cii 8368fb32de32b1c7ac388c84366548a6344b693a 86 files",
+    "gobl-facturae d77fc8abaa1318020ab912ef0ffcc21277f645cb 37 files",
+    "gobl-fatturapa 809f8e3a587a60d1c662442298de6bb542c32f20 104 files",
+    "gobl-finvoice 680d42eef7d5b3336b5eb7f8c1d80d4524fe89aa 17 files",
+    "gobl-ksef 578c707667125029ed33349b14a0dd4c5ed84f1b 119 files",
+    "gobl-ubl df5c69bd26bb27cdcce4a1003916d9f10079bebf 156 files",
+    "factur-x-py 04ea93958dbfe5c8ef09c1166249d0fc7a59efd8 13 files"
+  ],
+  "options": {
+    "validate": true,
+    "relations": true,
+    "provenance": false,
+    "timeoutSeconds": 60
+  },
+  "totals": {
+    "files": 7390,
+    "documents": 7496,
+    "invoices": 5538,
+    "ok": 5531,
+    "unsupported": 797,
+    "error": 113,
+    "notAnInvoice": 1055,
+    "noDocument": 56,
+    "timeouts": 0,
+    "crashes": 0,
+    "seconds": 2893.6,
+    "filesPerSecond": 2.55,
+    "msP50": 618,
+    "msP95": 4793
+  },
+  "corpora": {
+    "cfdiutils": {
+      "files": 42,
+      "documents": 42,
+      "invoices": 6,
+      "ok": 6,
+      "unsupported": 8,
+      "error": 0,
+      "notAnInvoice": 28
+    },
+    "ebinterface-ubl-mapping": {
+      "files": 76,
+      "documents": 76,
+      "invoices": 76,
+      "ok": 76,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "ebinterface-web": {
+      "files": 56,
+      "documents": 51,
+      "invoices": 37,
+      "ok": 37,
+      "unsupported": 2,
+      "error": 12,
+      "notAnInvoice": 0
+    },
+    "en16931-examples": {
+      "files": 342,
+      "documents": 342,
+      "invoices": 63,
+      "ok": 63,
+      "unsupported": 279,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "factur-x-py": {
+      "files": 13,
+      "documents": 13,
+      "invoices": 10,
+      "ok": 10,
+      "unsupported": 0,
+      "error": 1,
+      "notAnInvoice": 2
+    },
+    "facturae-examples": {
+      "files": 10,
+      "documents": 10,
+      "invoices": 10,
+      "ok": 10,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "France_RFE": {
+      "files": 121,
+      "documents": 277,
+      "invoices": 148,
+      "ok": 148,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 129
+    },
+    "gobl-cfdi": {
+      "files": 38,
+      "documents": 38,
+      "invoices": 34,
+      "ok": 34,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 4
+    },
+    "gobl-cii": {
+      "files": 41,
+      "documents": 41,
+      "invoices": 41,
+      "ok": 41,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "gobl-facturae": {
+      "files": 18,
+      "documents": 18,
+      "invoices": 16,
+      "ok": 16,
+      "unsupported": 0,
+      "error": 2,
+      "notAnInvoice": 0
+    },
+    "gobl-fatturapa": {
+      "files": 52,
+      "documents": 52,
+      "invoices": 52,
+      "ok": 52,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "gobl-finvoice": {
+      "files": 7,
+      "documents": 7,
+      "invoices": 7,
+      "ok": 7,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "gobl-ksef": {
+      "files": 67,
+      "documents": 47,
+      "invoices": 47,
+      "ok": 47,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "gobl-ubl": {
+      "files": 67,
+      "documents": 67,
+      "invoices": 67,
+      "ok": 67,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "isdoc-pdf": {
+      "files": 6,
+      "documents": 2,
+      "invoices": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "isdoc2ubl": {
+      "files": 2,
+      "documents": 2,
+      "invoices": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "ksef-client-csharp": {
+      "files": 19,
+      "documents": 19,
+      "invoices": 16,
+      "ok": 16,
+      "unsupported": 0,
+      "error": 3,
+      "notAnInvoice": 0
+    },
+    "ksef-client-java": {
+      "files": 10,
+      "documents": 10,
+      "invoices": 1,
+      "ok": 1,
+      "unsupported": 0,
+      "error": 9,
+      "notAnInvoice": 0
+    },
+    "ksef-docs": {
+      "files": 6,
+      "documents": 6,
+      "invoices": 0,
+      "ok": 0,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 6
+    },
+    "mustangproject": {
+      "files": 79,
+      "documents": 71,
+      "invoices": 69,
+      "ok": 69,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 2
+    },
+    "oca-edi": {
+      "files": 3,
+      "documents": 2,
+      "invoices": 1,
+      "ok": 1,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 1
+    },
+    "odoo": {
+      "files": 238,
+      "documents": 237,
+      "invoices": 132,
+      "ok": 127,
+      "unsupported": 96,
+      "error": 12,
+      "notAnInvoice": 2
+    },
+    "peppol-bis-invoice-3": {
+      "files": 259,
+      "documents": 259,
+      "invoices": 27,
+      "ok": 27,
+      "unsupported": 232,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "ph-cii": {
+      "files": 49,
+      "documents": 49,
+      "invoices": 27,
+      "ok": 27,
+      "unsupported": 1,
+      "error": 9,
+      "notAnInvoice": 12
+    },
+    "ph-ebinterface": {
+      "files": 62,
+      "documents": 60,
+      "invoices": 50,
+      "ok": 50,
+      "unsupported": 0,
+      "error": 10,
+      "notAnInvoice": 0
+    },
+    "ph-ubl": {
+      "files": 119,
+      "documents": 117,
+      "invoices": 40,
+      "ok": 40,
+      "unsupported": 7,
+      "error": 13,
+      "notAnInvoice": 57
+    },
+    "phive-rules": {
+      "files": 4869,
+      "documents": 4868,
+      "invoices": 4148,
+      "ok": 4148,
+      "unsupported": 9,
+      "error": 36,
+      "notAnInvoice": 675
+    },
+    "satcfdi": {
+      "files": 382,
+      "documents": 376,
+      "invoices": 79,
+      "ok": 79,
+      "unsupported": 162,
+      "error": 0,
+      "notAnInvoice": 135
+    },
+    "xrechnung-testsuite": {
+      "files": 86,
+      "documents": 86,
+      "invoices": 86,
+      "ok": 86,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "zatca-php": {
+      "files": 12,
+      "documents": 12,
+      "invoices": 12,
+      "ok": 12,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0
+    },
+    "zugferd-corpus": {
+      "files": 239,
+      "documents": 239,
+      "invoices": 232,
+      "ok": 230,
+      "unsupported": 1,
+      "error": 6,
+      "notAnInvoice": 2
+    }
+  },
+  "formats": {
+    "mx-cfdi": {
+      "files": 119,
+      "documents": 119,
+      "invoices": 119,
+      "ok": 119,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 119
+        },
+        "schema": {
+          "unavailable": 94,
+          "not-run": 25
+        },
+        "semantic": {
+          "not-run": 119
+        },
+        "profile": {
+          "not-run": 119
+        },
+        "signature": {
+          "not-run": 119
+        }
+      }
+    },
+    "other": {
+      "files": 987,
+      "documents": 1055,
+      "invoices": 0,
+      "ok": 0,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 1055,
+      "validation": {
+        "parse": {},
+        "schema": {},
+        "semantic": {},
+        "profile": {},
+        "signature": {}
+      }
+    },
+    "unknown": {
+      "files": 796,
+      "documents": 796,
+      "invoices": 0,
+      "ok": 0,
+      "unsupported": 796,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {},
+        "schema": {},
+        "semantic": {},
+        "profile": {},
+        "signature": {}
+      }
+    },
+    "ebinterface": {
+      "files": 143,
+      "documents": 143,
+      "invoices": 121,
+      "ok": 121,
+      "unsupported": 0,
+      "error": 22,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 121
+        },
+        "schema": {
+          "unavailable": 121
+        },
+        "semantic": {
+          "not-run": 121
+        },
+        "profile": {
+          "not-run": 121
+        },
+        "signature": {
+          "not-run": 87,
+          "failed": 13,
+          "passed": 9,
+          "unavailable": 12
+        }
+      }
+    },
+    "ubl-unknown": {
+      "files": 109,
+      "documents": 109,
+      "invoices": 92,
+      "ok": 92,
+      "unsupported": 0,
+      "error": 17,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 92
+        },
+        "schema": {
+          "not-run": 54,
+          "failed": 4,
+          "passed": 34
+        },
+        "semantic": {
+          "not-run": 92
+        },
+        "profile": {
+          "not-run": 92
+        },
+        "signature": {
+          "not-run": 79,
+          "failed": 9,
+          "passed": 1,
+          "unavailable": 3
+        }
+      }
+    },
+    "peppol-bis2": {
+      "files": 430,
+      "documents": 430,
+      "invoices": 398,
+      "ok": 398,
+      "unsupported": 0,
+      "error": 32,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 398
+        },
+        "schema": {
+          "not-run": 106,
+          "passed": 284,
+          "failed": 8
+        },
+        "semantic": {
+          "not-run": 397,
+          "unavailable": 1
+        },
+        "profile": {
+          "not-run": 397,
+          "unavailable": 1
+        },
+        "signature": {
+          "not-run": 398
+        }
+      }
+    },
+    "ebinterface-2": {
+      "files": 1,
+      "documents": 1,
+      "invoices": 0,
+      "ok": 0,
+      "unsupported": 1,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {},
+        "schema": {},
+        "semantic": {},
+        "profile": {},
+        "signature": {}
+      }
+    },
+    "cii-unknown": {
+      "files": 65,
+      "documents": 65,
+      "invoices": 65,
+      "ok": 65,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 65
+        },
+        "schema": {
+          "not-run": 65
+        },
+        "semantic": {
+          "not-run": 65
+        },
+        "profile": {
+          "not-run": 65
+        },
+        "signature": {
+          "not-run": 65
+        }
+      }
+    },
+    "en16931-cii": {
+      "files": 581,
+      "documents": 595,
+      "invoices": 586,
+      "ok": 586,
+      "unsupported": 0,
+      "error": 9,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 586
+        },
+        "schema": {
+          "not-run": 586
+        },
+        "semantic": {
+          "passed": 525,
+          "unavailable": 1,
+          "failed": 60
+        },
+        "profile": {
+          "not-run": 586
+        },
+        "signature": {
+          "not-run": 586
+        }
+      }
+    },
+    "peppol-bis3": {
+      "files": 368,
+      "documents": 368,
+      "invoices": 361,
+      "ok": 361,
+      "unsupported": 0,
+      "error": 7,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 361
+        },
+        "schema": {
+          "passed": 350,
+          "failed": 11
+        },
+        "semantic": {
+          "passed": 330,
+          "failed": 30,
+          "not-run": 1
+        },
+        "profile": {
+          "unavailable": 360,
+          "not-run": 1
+        },
+        "signature": {
+          "not-run": 361
+        }
+      }
+    },
+    "en16931-ubl": {
+      "files": 368,
+      "documents": 382,
+      "invoices": 382,
+      "ok": 382,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 382
+        },
+        "schema": {
+          "passed": 371,
+          "failed": 5,
+          "not-run": 6
+        },
+        "semantic": {
+          "passed": 359,
+          "failed": 23
+        },
+        "profile": {
+          "not-run": 382
+        },
+        "signature": {
+          "not-run": 382
+        }
+      }
+    },
+    "facturx": {
+      "files": 335,
+      "documents": 371,
+      "invoices": 371,
+      "ok": 371,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 371
+        },
+        "schema": {
+          "not-run": 371
+        },
+        "semantic": {
+          "not-run": 371
+        },
+        "profile": {
+          "not-run": 371
+        },
+        "signature": {
+          "not-run": 371
+        }
+      }
+    },
+    "zugferd-1": {
+      "files": 32,
+      "documents": 32,
+      "invoices": 26,
+      "ok": 26,
+      "unsupported": 0,
+      "error": 6,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 26
+        },
+        "schema": {
+          "not-run": 26
+        },
+        "semantic": {
+          "not-run": 26
+        },
+        "profile": {
+          "not-run": 26
+        },
+        "signature": {
+          "not-run": 26
+        }
+      }
+    },
+    "fr-ctc-ubl": {
+      "files": 11,
+      "documents": 20,
+      "invoices": 20,
+      "ok": 20,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 20
+        },
+        "schema": {
+          "passed": 17,
+          "not-run": 3
+        },
+        "semantic": {
+          "not-run": 20
+        },
+        "profile": {
+          "not-run": 20
+        },
+        "signature": {
+          "not-run": 20
+        }
+      }
+    },
+    "facturae": {
+      "files": 28,
+      "documents": 28,
+      "invoices": 26,
+      "ok": 26,
+      "unsupported": 0,
+      "error": 2,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 26
+        },
+        "schema": {
+          "passed": 26
+        },
+        "semantic": {
+          "not-run": 26
+        },
+        "profile": {
+          "not-run": 26
+        },
+        "signature": {
+          "not-run": 10,
+          "failed": 16
+        }
+      }
+    },
+    "fr-ctc-cii": {
+      "files": 7,
+      "documents": 16,
+      "invoices": 16,
+      "ok": 16,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 16
+        },
+        "schema": {
+          "not-run": 16
+        },
+        "semantic": {
+          "not-run": 16
+        },
+        "profile": {
+          "not-run": 16
+        },
+        "signature": {
+          "not-run": 16
+        }
+      }
+    },
+    "xrechnung-cii": {
+      "files": 454,
+      "documents": 454,
+      "invoices": 454,
+      "ok": 454,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 454
+        },
+        "schema": {
+          "failed": 2,
+          "passed": 150,
+          "not-run": 302
+        },
+        "semantic": {
+          "failed": 85,
+          "passed": 369
+        },
+        "profile": {
+          "passed": 150,
+          "not-run": 302,
+          "failed": 2
+        },
+        "signature": {
+          "not-run": 454
+        }
+      }
+    },
+    "fatturapa": {
+      "files": 67,
+      "documents": 67,
+      "invoices": 72,
+      "ok": 66,
+      "unsupported": 0,
+      "error": 1,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 66
+        },
+        "schema": {
+          "unavailable": 66
+        },
+        "semantic": {
+          "not-run": 66
+        },
+        "profile": {
+          "not-run": 66
+        },
+        "signature": {
+          "not-run": 29,
+          "failed": 35,
+          "passed": 2
+        }
+      }
+    },
+    "fatturapa-semplificata": {
+      "files": 6,
+      "documents": 6,
+      "invoices": 6,
+      "ok": 6,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 6
+        },
+        "schema": {
+          "unavailable": 6
+        },
+        "semantic": {
+          "not-run": 6
+        },
+        "profile": {
+          "not-run": 6
+        },
+        "signature": {
+          "not-run": 2,
+          "failed": 4
+        }
+      }
+    },
+    "finvoice": {
+      "files": 7,
+      "documents": 7,
+      "invoices": 7,
+      "ok": 7,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 7
+        },
+        "schema": {
+          "unavailable": 7
+        },
+        "semantic": {
+          "not-run": 7
+        },
+        "profile": {
+          "not-run": 7
+        },
+        "signature": {
+          "not-run": 7
+        }
+      }
+    },
+    "ksef": {
+      "files": 84,
+      "documents": 84,
+      "invoices": 78,
+      "ok": 78,
+      "unsupported": 0,
+      "error": 6,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 78
+        },
+        "schema": {
+          "unavailable": 78
+        },
+        "semantic": {
+          "not-run": 78
+        },
+        "profile": {
+          "not-run": 78
+        },
+        "signature": {
+          "not-run": 78
+        }
+      }
+    },
+    "peppol-bis3-selfbilling": {
+      "files": 24,
+      "documents": 24,
+      "invoices": 24,
+      "ok": 24,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 24
+        },
+        "schema": {
+          "passed": 24
+        },
+        "semantic": {
+          "passed": 24
+        },
+        "profile": {
+          "unavailable": 24
+        },
+        "signature": {
+          "not-run": 24
+        }
+      }
+    },
+    "pint-sg": {
+      "files": 105,
+      "documents": 105,
+      "invoices": 104,
+      "ok": 104,
+      "unsupported": 0,
+      "error": 1,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 104
+        },
+        "schema": {
+          "passed": 88,
+          "not-run": 16
+        },
+        "semantic": {
+          "unavailable": 87,
+          "not-run": 17
+        },
+        "profile": {
+          "unavailable": 87,
+          "not-run": 17
+        },
+        "signature": {
+          "not-run": 104
+        }
+      }
+    },
+    "isdoc": {
+      "files": 8,
+      "documents": 8,
+      "invoices": 8,
+      "ok": 8,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 8
+        },
+        "schema": {
+          "passed": 8
+        },
+        "semantic": {
+          "not-run": 8
+        },
+        "profile": {
+          "unavailable": 8
+        },
+        "signature": {
+          "not-run": 8
+        }
+      }
+    },
+    "pl-pef": {
+      "files": 2,
+      "documents": 2,
+      "invoices": 0,
+      "ok": 0,
+      "unsupported": 0,
+      "error": 2,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {},
+        "schema": {},
+        "semantic": {},
+        "profile": {},
+        "signature": {}
+      }
+    },
+    "xrechnung-ubl": {
+      "files": 836,
+      "documents": 836,
+      "invoices": 836,
+      "ok": 836,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 836
+        },
+        "schema": {
+          "not-run": 675,
+          "passed": 159,
+          "failed": 2
+        },
+        "semantic": {
+          "passed": 434,
+          "failed": 401,
+          "unavailable": 1
+        },
+        "profile": {
+          "not-run": 675,
+          "passed": 161
+        },
+        "signature": {
+          "not-run": 836
+        }
+      }
+    },
+    "peppol-pint": {
+      "files": 112,
+      "documents": 112,
+      "invoices": 112,
+      "ok": 112,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 112
+        },
+        "schema": {
+          "not-run": 44,
+          "passed": 68
+        },
+        "semantic": {
+          "not-run": 112
+        },
+        "profile": {
+          "not-run": 112
+        },
+        "signature": {
+          "not-run": 112
+        }
+      }
+    },
+    "nlcius-ubl": {
+      "files": 362,
+      "documents": 362,
+      "invoices": 362,
+      "ok": 362,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 362
+        },
+        "schema": {
+          "failed": 2,
+          "passed": 360
+        },
+        "semantic": {
+          "failed": 35,
+          "passed": 309,
+          "not-run": 10,
+          "unavailable": 8
+        },
+        "profile": {
+          "passed": 256,
+          "not-run": 2,
+          "failed": 104
+        },
+        "signature": {
+          "not-run": 362
+        }
+      }
+    },
+    "pint-aunz": {
+      "files": 49,
+      "documents": 49,
+      "invoices": 49,
+      "ok": 49,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 49
+        },
+        "schema": {
+          "passed": 49
+        },
+        "semantic": {
+          "unavailable": 49
+        },
+        "profile": {
+          "unavailable": 49
+        },
+        "signature": {
+          "not-run": 49
+        }
+      }
+    },
+    "oioubl-2": {
+      "files": 12,
+      "documents": 12,
+      "invoices": 12,
+      "ok": 12,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 12
+        },
+        "schema": {
+          "failed": 7,
+          "passed": 5
+        },
+        "semantic": {
+          "not-run": 12
+        },
+        "profile": {
+          "unavailable": 12
+        },
+        "signature": {
+          "not-run": 11,
+          "unavailable": 1
+        }
+      }
+    },
+    "gr-mydata": {
+      "files": 3,
+      "documents": 3,
+      "invoices": 4,
+      "ok": 3,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 3
+        },
+        "schema": {
+          "not-run": 3
+        },
+        "semantic": {
+          "not-run": 3
+        },
+        "profile": {
+          "not-run": 3
+        },
+        "signature": {
+          "not-run": 3
+        }
+      }
+    },
+    "hr-cius": {
+      "files": 6,
+      "documents": 6,
+      "invoices": 6,
+      "ok": 6,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 6
+        },
+        "schema": {
+          "passed": 6
+        },
+        "semantic": {
+          "passed": 4,
+          "failed": 2
+        },
+        "profile": {
+          "failed": 6
+        },
+        "signature": {
+          "not-run": 6
+        }
+      }
+    },
+    "zatca-ubl": {
+      "files": 76,
+      "documents": 76,
+      "invoices": 68,
+      "ok": 68,
+      "unsupported": 0,
+      "error": 8,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 68
+        },
+        "schema": {
+          "failed": 4,
+          "passed": 7,
+          "not-run": 57
+        },
+        "semantic": {
+          "not-run": 68
+        },
+        "profile": {
+          "not-run": 68
+        },
+        "signature": {
+          "not-run": 17,
+          "unavailable": 51
+        }
+      }
+    },
+    "pint-jp": {
+      "files": 90,
+      "documents": 90,
+      "invoices": 90,
+      "ok": 90,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 90
+        },
+        "schema": {
+          "passed": 90
+        },
+        "semantic": {
+          "unavailable": 90
+        },
+        "profile": {
+          "unavailable": 90
+        },
+        "signature": {
+          "not-run": 90
+        }
+      }
+    },
+    "pint-my": {
+      "files": 66,
+      "documents": 66,
+      "invoices": 66,
+      "ok": 66,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 66
+        },
+        "schema": {
+          "passed": 62,
+          "failed": 4
+        },
+        "semantic": {
+          "unavailable": 66
+        },
+        "profile": {
+          "unavailable": 66
+        },
+        "signature": {
+          "not-run": 66
+        }
+      }
+    },
+    "cius-ro": {
+      "files": 53,
+      "documents": 53,
+      "invoices": 53,
+      "ok": 53,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 53
+        },
+        "schema": {
+          "failed": 8,
+          "passed": 27,
+          "not-run": 18
+        },
+        "semantic": {
+          "not-run": 31,
+          "failed": 10,
+          "passed": 12
+        },
+        "profile": {
+          "passed": 27,
+          "failed": 4,
+          "not-run": 22
+        },
+        "signature": {
+          "not-run": 53
+        }
+      }
+    },
+    "cius-pt": {
+      "files": 20,
+      "documents": 20,
+      "invoices": 20,
+      "ok": 20,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 20
+        },
+        "schema": {
+          "not-run": 20
+        },
+        "semantic": {
+          "failed": 20
+        },
+        "profile": {
+          "not-run": 20
+        },
+        "signature": {
+          "not-run": 20
+        }
+      }
+    },
+    "pint-ae": {
+      "files": 46,
+      "documents": 46,
+      "invoices": 46,
+      "ok": 46,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 46
+        },
+        "schema": {
+          "passed": 45,
+          "failed": 1
+        },
+        "semantic": {
+          "unavailable": 46
+        },
+        "profile": {
+          "unavailable": 46
+        },
+        "signature": {
+          "not-run": 46
+        }
+      }
+    },
+    "pint-eu": {
+      "files": 27,
+      "documents": 27,
+      "invoices": 27,
+      "ok": 27,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 27
+        },
+        "schema": {
+          "passed": 27
+        },
+        "semantic": {
+          "unavailable": 27
+        },
+        "profile": {
+          "unavailable": 27
+        },
+        "signature": {
+          "not-run": 27
+        }
+      }
+    },
+    "pint-om": {
+      "files": 90,
+      "documents": 90,
+      "invoices": 90,
+      "ok": 90,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 90
+        },
+        "schema": {
+          "passed": 89,
+          "failed": 1
+        },
+        "semantic": {
+          "unavailable": 90
+        },
+        "profile": {
+          "unavailable": 90
+        },
+        "signature": {
+          "not-run": 90
+        }
+      }
+    },
+    "nlcius-cii": {
+      "files": 2,
+      "documents": 2,
+      "invoices": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 2
+        },
+        "schema": {
+          "passed": 2
+        },
+        "semantic": {
+          "passed": 2
+        },
+        "profile": {
+          "passed": 1,
+          "failed": 1
+        },
+        "signature": {
+          "not-run": 2
+        }
+      }
+    },
+    "svefaktura-1": {
+      "files": 5,
+      "documents": 5,
+      "invoices": 5,
+      "ok": 5,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 5
+        },
+        "schema": {
+          "unavailable": 5
+        },
+        "semantic": {
+          "not-run": 5
+        },
+        "profile": {
+          "unavailable": 5
+        },
+        "signature": {
+          "not-run": 5
+        }
+      }
+    },
+    "ubl-be": {
+      "files": 354,
+      "documents": 354,
+      "invoices": 354,
+      "ok": 354,
+      "unsupported": 0,
+      "error": 0,
+      "notAnInvoice": 0,
+      "validation": {
+        "parse": {
+          "passed": 354
+        },
+        "schema": {
+          "passed": 354
+        },
+        "semantic": {
+          "not-run": 354
+        },
+        "profile": {
+          "unavailable": 328,
+          "not-run": 26
+        },
+        "signature": {
+          "not-run": 354
+        }
+      }
+    }
+  },
+  "warnings": {
+    "okDocuments": 5531,
+    "withWarning": 629,
+    "withBrCo": 424,
+    "brCoRate": 0.0767,
+    "top": [
+      {
+        "code": "BR-CO-10",
+        "count": 216
+      },
+      {
+        "code": "BR-CO-15",
+        "count": 187
+      },
+      {
+        "code": "BR-CO-16",
+        "count": 115
+      },
+      {
+        "code": "LINE-RELATION-UNMATCHED",
+        "count": 108
+      },
+      {
+        "code": "MX-NO-STAMP",
+        "count": 90
+      },
+      {
+        "code": "BR-CO-13",
+        "count": 55
+      },
+      {
+        "code": "NO_LINES",
+        "count": 48
+      },
+      {
+        "code": "UBL-TOTAL-DERIVED",
+        "count": 26
+      },
+      {
+        "code": "BR-CO-14",
+        "count": 25
+      },
+      {
+        "code": "NO_LINE_TOTAL",
+        "count": 23
+      },
+      {
+        "code": "MX-NO-ID",
+        "count": 20
+      },
+      {
+        "code": "LINE-RELATION-AMBIGUOUS",
+        "count": 18
+      },
+      {
+        "code": "TEST_DOCUMENT",
+        "count": 18
+      },
+      {
+        "code": "MX-COMPLEMENT-UNMAPPED",
+        "count": 17
+      },
+      {
+        "code": "TEXT_LINE",
+        "count": 14
+      }
+    ]
+  },
+  "validation": {
+    "parse": {
+      "passed": 5531
+    },
+    "schema": {
+      "unavailable": 377,
+      "not-run": 2393,
+      "passed": 2702,
+      "failed": 59
+    },
+    "semantic": {
+      "not-run": 2031,
+      "unavailable": 466,
+      "passed": 2368,
+      "failed": 666
+    },
+    "profile": {
+      "not-run": 3626,
+      "unavailable": 1193,
+      "passed": 595,
+      "failed": 117
+    },
+    "signature": {
+      "not-run": 5375,
+      "failed": 77,
+      "passed": 12,
+      "unavailable": 67
+    }
+  },
+  "failedRules": [
+    {
+      "rule": "BR-S-08",
+      "count": 258
+    },
+    {
+      "rule": "UBL-SR-53",
+      "count": 250
+    },
+    {
+      "rule": "BR-CO-09",
+      "count": 247
+    },
+    {
+      "rule": "BR-CO-04",
+      "count": 190
+    },
+    {
+      "rule": "UBL-SR-48",
+      "count": 179
+    },
+    {
+      "rule": "BR-22",
+      "count": 114
+    },
+    {
+      "rule": "BR-23",
+      "count": 114
+    },
+    {
+      "rule": "BR-53",
+      "count": 105
+    },
+    {
+      "rule": "BR-CO-15",
+      "count": 87
+    },
+    {
+      "rule": "BR-CO-10",
+      "count": 81
+    },
+    {
+      "rule": "BR-S-02",
+      "count": 61
+    },
+    {
+      "rule": "BR-S-01",
+      "count": 56
+    },
+    {
+      "rule": "BR-CL-01",
+      "count": 48
+    },
+    {
+      "rule": "CII-SR-461",
+      "count": 40
+    },
+    {
+      "rule": "BR-S-06",
+      "count": 36
+    },
+    {
+      "rule": "BR-IP-01",
+      "count": 33
+    },
+    {
+      "rule": "BR-AE-01",
+      "count": 28
+    },
+    {
+      "rule": "BR-CL-11",
+      "count": 28
+    },
+    {
+      "rule": "BR-G-01",
+      "count": 28
+    },
+    {
+      "rule": "BR-IC-01",
+      "count": 28
+    }
+  ],
+  "signatures": {
+    "documents": 156,
+    "byType": {
+      "XMLDSig": {
+        "valid": 9,
+        "invalid": 13,
+        "unchecked": 5
+      },
+      "XAdES": {
+        "valid": 1,
+        "invalid": 64,
+        "unchecked": 62
+      },
+      "CAdES": {
+        "valid": 2,
+        "invalid": 0,
+        "unchecked": 0
+      }
+    },
+    "trust": {
+      "not-checked": 156
+    }
+  },
+  "errors": [
+    {
+      "message": "Invoice number (BT-N) or issue date (BT-N) missing",
+      "count": 35,
+      "examples": [
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/3p0/ebInterface_Instance_withExtension.xml",
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/3p0/InvoiceExample1.xml",
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/4p0/testinstance-invalid-billerscontractpartnernumber.xml"
+      ]
+    },
+    {
+      "message": "TaxSubtotal/TaxableAmount missing",
+      "count": 19,
+      "examples": [
+        "ph-ubl/ph-ublpe/src/test/resources/external/test-ublpe20/credit-note/NotaCreditoF11.xml",
+        "ph-ubl/ph-ublpe/src/test/resources/external/test-ublpe20/invoice/BoletaB11.xml",
+        "ph-ubl/ph-ublpe/src/test/resources/external/test-ublpe20/invoice/BoletaB12.xml"
+      ]
+    },
+    {
+      "message": "BT-N (LegalMonetaryTotal/LineExtensionAmount) missing",
+      "count": 11,
+      "examples": [
+        "odoo/addons/l10n_jo_edi/tests/test_files/type_1.xml",
+        "odoo/addons/l10n_jo_edi/tests/test_files/type_2.xml",
+        "odoo/addons/l10n_jo_edi/tests/test_files/type_3.xml"
+      ]
+    },
+    {
+      "message": "Invoice/cbc:IssueDate: Not a date: '…'",
+      "count": 7,
+      "examples": [
+        "ksef-client-csharp/KSeF.Client.Tests.Core/Templates/invoice-template-fa-3-pef-with-attachment.xml",
+        "ksef-client-csharp/KSeF.Client.Tests.Core/Templates/invoice-template-fa-3-pef.xml",
+        "ksef-client-java/demo-web-app/src/integrationTest/resources/xml/invoices/sample/invoice_template_pef_attachment.xml"
+      ]
+    },
+    {
+      "message": "Fa/P_N: Not a date: '…'",
+      "count": 6,
+      "examples": [
+        "ksef-client-java/demo-web-app/src/integrationTest/resources/xml/invoices/sample/invoice_template_v3_self_invoicing.xml",
+        "ksef-client-java/demo-web-app/src/integrationTest/resources/xml/invoices/sample/invoice-template_v3.xml",
+        "ksef-client-java/demo-web-app/src/integrationTest/resources/xml/invoices/sample/invoice-template-fa-3-with-custom-subject_2.xml"
+      ]
+    },
+    {
+      "message": "Document currency (BT-N) missing",
+      "count": 5,
+      "examples": [
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.0/SI-UBL-1.0-error-BIIRULES-R034.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.1/SI-UBL-1.1-error-BII2-T10-R005.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.1/SI-UBL-1.1-error-SI-INV-R026.xml"
+      ]
+    },
+    {
+      "message": "Line N: LineExtensionAmount (BT-N) missing",
+      "count": 4,
+      "examples": [
+        "odoo/addons/l10n_account_edi_ubl_cii_tests/tests/test_files/from_peppol-bis-invoice-3_doc/bis3_invoice_ignore_lineextensionamount.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.0/SI-UBL-1.0-error-BIIRULES-R050.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.1/SI-UBL-1.1-error-BII2-T10-R020.xml"
+      ]
+    },
+    {
+      "message": "BT-N (LegalMonetaryTotal/PayableAmount) missing",
+      "count": 3,
+      "examples": [
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.0/SI-UBL-1.0-error-BIIRULES-R038.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.1/SI-UBL-1.1-error-BII2-T10-R013.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.2/SI-UBL-INV-1.2-error-BII2-T10-R013.xml"
+      ]
+    },
+    {
+      "message": "BT-N (LegalMonetaryTotal/TaxExclusiveAmount) missing",
+      "count": 3,
+      "examples": [
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.0/SI-UBL-1.0-error-BIIRULES-R042.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.1/SI-UBL-1.1-error-BII2-T10-R011.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.2/SI-UBL-INV-1.2-error-BII2-T10-R011.xml"
+      ]
+    },
+    {
+      "message": "BT-N (LegalMonetaryTotal/TaxInclusiveAmount) missing",
+      "count": 3,
+      "examples": [
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.0/SI-UBL-1.0-error-BIIRULES-R039.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.1/SI-UBL-1.1-error-BII2-T10-R012.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.2/SI-UBL-INV-1.2-error-BII2-T10-R012.xml"
+      ]
+    },
+    {
+      "message": "Invoice currency (BT-N) missing",
+      "count": 3,
+      "examples": [
+        "zugferd-corpus/ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20151008_504.pdf",
+        "zugferd-corpus/ZUGFeRDv1/fail/Mustangproject/fail1.pdf",
+        "zugferd-corpus/ZUGFeRDv1/fail/Mustangproject/fail2.pdf"
+      ]
+    },
+    {
+      "message": "TaxSubtotal/TaxAmount missing",
+      "count": 3,
+      "examples": [
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.0/SI-UBL-1.0-error-BIIRULES-R047.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.1/SI-UBL-1.1-error-BII2-T10-R028.xml",
+        "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-1.2/SI-UBL-INV-1.2-error-BII2-T10-R028.xml"
+      ]
+    },
+    {
+      "message": "CreditNote/cbc:IssueDate: Not a date: '…'",
+      "count": 2,
+      "examples": [
+        "ksef-client-csharp/KSeF.Client.Tests.Core/Templates/invoice-template-fa-3-pef-correction.xml",
+        "ksef-client-java/demo-web-app/src/integrationTest/resources/xml/invoices/sample/invoice_template_pef_correction.xml"
+      ]
+    },
+    {
+      "message": "DateTimeString: Not a valid calendar date: '…'",
+      "count": 2,
+      "examples": [
+        "factur-x-py/tests/fixtures/xml/zugferd-extended.xml",
+        "zugferd-corpus/ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_EXTENDED_Kostenrechnung.pdf"
+      ]
+    },
+    {
+      "message": "InvoiceTotals/Subsidies: Not a decimal: '…'",
+      "count": 2,
+      "examples": [
+        "gobl-facturae/test/data/convert/out/invoice-complete.xml",
+        "gobl-facturae/test/data/parse/invoice-complete.xml"
+      ]
+    },
+    {
+      "message": "XML not well-formed: Opening and ending tag mismatch: '…' != '…'",
+      "count": 2,
+      "examples": [
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/3p0/InvoiceExample-invalid.xml",
+        "ph-ebinterface/src/test/resources/external/ebinterface/v30/InvoiceExample-invalid.xml"
+      ]
+    },
+    {
+      "message": "Biller or InvoiceRecipient missing",
+      "count": 1,
+      "examples": [
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/4p1/ebInterface_4p1_sample_invalid.xml"
+      ]
+    },
+    {
+      "message": "BT-N (TaxBasisTotalAmount) missing",
+      "count": 1,
+      "examples": [
+        "zugferd-corpus/ZUGFeRDv1/correct/Konik/acme_invoice-42_ZUGFeRD.pdf"
+      ]
+    },
+    {
+      "message": "XML not well-formed: unclosed xml tag(s): p:FatturaElettronica",
+      "count": 1,
+      "examples": [
+        "zugferd-corpus/fatturaPA/eigor/valid/con-ritenuta-acconto-e-cassa-previdenziale.xml"
+      ]
+    }
+  ],
+  "unsupported": [
+    {
+      "message": "No rule for {http://difi.no/xsd/vefa/validator/N}testSet",
+      "count": 510,
+      "examples": [
+        "en16931-examples/test/cii/BR-CO-15-2.xml",
+        "en16931-examples/test/cii/BR-CO-17.xml",
+        "en16931-examples/test/CreditNote-unit-UBL/BR-01.xml"
+      ]
+    },
+    {
+      "message": "No rule for {___ignore___}FatturaElettronica",
+      "count": 50,
+      "examples": [
+        "odoo/addons/l10n_it_edi/tests/export_xmls/bill_reverse_charge_2.xml",
+        "odoo/addons/l10n_it_edi/tests/export_xmls/bill_reverse_charge_san_marino.xml",
+        "odoo/addons/l10n_it_edi/tests/export_xmls/bill_reverse_charge.xml"
+      ]
+    },
+    {
+      "message": "No rule for {http://www.sat.gob.mx/esquemas/retencionpago/N}Retenciones",
+      "count": 33,
+      "examples": [
+        "cfdiutils/tests/assets/retenciones/retenciones10.xml",
+        "cfdiutils/tests/assets/retenciones/retenciones20.xml",
+        "satcfdi/tests/cfdi_ejemplos/retenciones10/retenciones10-dividendos.xml"
+      ]
+    },
+    {
+      "message": "No rule for {http://www.uif.shcp.gob.mx/recepcion/fep}archivo",
+      "count": 20,
+      "examples": [
+        "satcfdi/tests/pdl/ejemplos/ejemplo_fep1_otorgamientopoder.xml",
+        "satcfdi/tests/pdl/ejemplos/ejemplo_fep10_avaluo.xml",
+        "satcfdi/tests/pdl/ejemplos/ejemplo_fep3_modificacionpatrimonial.xml"
+      ]
+    },
+    {
+      "message": "No rule for {http://www.uif.shcp.gob.mx/recepcion/spr}archivo",
+      "count": 20,
+      "examples": [
+        "satcfdi/tests/pdl/ejemplos/ejemplo_spr1_compraventainmuebles2.xml",
+        "satcfdi/tests/pdl/ejemplos/ejemplo_spr2_cesioninmuebles2.xml",
+        "satcfdi/tests/pdl/ejemplos/ejemplo_spr3_administracionrecursos2.xml"
+      ]
+    },
+    {
+      "message": "No rule for {http://schemas.nav.gov.hu/OSA/N/data}InvoiceData",
+      "count": 15,
+      "examples": [
+        "odoo/addons/l10n_hu_edi/tests/invoice_xmls/batch_modifications.xml",
+        "odoo/addons/l10n_hu_edi/tests/invoice_xmls/credit_note_original_bill.xml",
+        "odoo/addons/l10n_hu_edi/tests/invoice_xmls/credit_note_receive.xml"
+      ]
+    },
+    {
+      "message": "No rule for {http://www.uif.shcp.gob.mx/recepcion/fes}archivo",
+      "count": 12,
+      "examples": [
+        "satcfdi/tests/pdl/ejemplos/ejemplo_fes1_inmueble.xml",
+        "satcfdi/tests/pdl/ejemplos/ejemplo_fes2_poder.xml",
+        "satcfdi/tests/pdl/ejemplos/ejemplo_fes3_constitucionpm.xml"
+      ]
+    },
+    {
+      "message": "No rule for {http://www.uif.shcp.gob.mx/recepcion/ari}archivo",
+      "count": 6,
+      "examples": [
+        "satcfdi/tests/pdl/ejemplo_ari_zeros.xml",
+        "satcfdi/tests/pdl/ejemplo_ari.xml",
+        "satcfdi/tests/pdl/ejemplos/ejemplo_ari.xml"
+      ]
+    },
+    {
+      "message": "No rule for {mfp:anaf:dgti:eTransport:declaratie:vN}eTransport",
+      "count": 6,
+      "examples": [
+        "odoo/addons/l10n_ro_edi_stock/tests/test_files/test_dropship_domestic_vendor_b2c_1.xml",
+        "odoo/addons/l10n_ro_edi_stock/tests/test_files/test_export_1.xml",
+        "odoo/addons/l10n_ro_edi_stock/tests/test_files/test_dropship_foreign_vendor_b2c_1.xml"
+      ]
+    },
+    {
+      "message": "No rule for {http://www.sat.gob.mx/esquemas/ContabilidadE/N_N/AuxiliarCtas}AuxiliarCtas",
+      "count": 5,
+      "examples": [
+        "satcfdi/tests/contabilidad_ejemplos/CACX7605101P8202312XC.xml",
+        "satcfdi/tests/test_contabilidad_electronica/ref/empty/CACX7605101P8202402XC.xml",
+        "satcfdi/tests/test_contabilidad_electronica/ref/simple_zip/CACX7605101P8202402XC.zip"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "message": "Not XML, PDF, ZIP or CMS",
+      "count": 260,
+      "examples": [
+        "France_RFE/FNFE_RFE_INVOICE/Z.example/XP_Z12-012_Annexe_B_EXEMPLES_V1.4.zip",
+        "France_RFE/FNFE_RFE_INVOICE/Z.example/XP_Z12-014_CAS_USAGE_Annexe_B_V1.4.zip",
+        "odoo/addons/l10n_it_edi/tests/import_xmls/IT09633951000_NpFwF.xml.p7m"
+      ]
+    },
+    {
+      "message": "Detached XML signature",
+      "count": 27,
+      "examples": [
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/3p0/valid6-signed.xml",
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/4p0/ebinterface4_signed_and_invalid.xml",
+        "ebinterface-web/ebinterface-web/src/test/resources/input-ebinterface-forum/onlinepost/ebinterface_3.0_sig.xml"
+      ]
+    },
+    {
+      "message": "PDF without a usable embedded XML (not a hybrid e-invoice)",
+      "count": 21,
+      "examples": [
+        "France_RFE/FNFE_RFE_INVOICE/Z.example/XP_Z12-012_Annexe_B_EXEMPLES_V1.4_EN.pdf",
+        "France_RFE/FNFE_RFE_INVOICE/Z.example/XP_Z12-012_Annexe_B_EXEMPLES_V1.4.pdf",
+        "France_RFE/FNFE_RFE_INVOICE/Z.example/XP_Z12-014_CAS_USAGE_Annexe_B_V1.4_EN.pdf"
+      ]
+    },
+    {
+      "message": "DOCTYPE not allowed in inbound XML (entity expansion / external DTD risk)",
+      "count": 1,
+      "examples": [
+        "ebinterface-web/ebinterface-web/src/test/resources/ebinterface/4p0/xxe-exploit.xml"
+      ]
+    },
+    {
+      "message": "File larger than <hex> bytes",
+      "count": 1,
+      "examples": [
+        "zugferd-corpus/PEPPOL/Valid/Qvalia/Large_Invoice_sample2.xml"
+      ]
+    }
+  ],
+  "slowest": [
+    {
+      "file": "France_RFE/FNFE_RFE_INVOICE/Z.example/XP_Z12-014_CAS_USAGE_Annexe_B_V1.4.zip",
+      "ms": 55959
+    },
+    {
+      "file": "France_RFE/FNFE_RFE_INVOICE/Z.example/XP_Z12-012_Annexe_B_EXEMPLES_V1.4.zip",
+      "ms": 48831
+    },
+    {
+      "file": "zugferd-corpus/PEPPOL/Valid/Qvalia/Large_Invoice_sample1.xml",
+      "ms": 20077
+    },
+    {
+      "file": "phive-rules/phive-rules-xrechnung/src/test/resources/external/test-files/2.0.0/ubl/00.04_all_fields_ubl.xml",
+      "ms": 13838
+    },
+    {
+      "file": "gobl-ubl/test/data/convert/peppol/out/invoice-dk.xml",
+      "ms": 10946
+    },
+    {
+      "file": "xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml",
+      "ms": 9871
+    },
+    {
+      "file": "phive-rules/phive-rules-xrechnung/src/test/resources/external/test-files/3.0.2/ubl-inv-ext/04.03a-INVOICE_ubl.xml",
+      "ms": 9023
+    },
+    {
+      "file": "gobl-ubl/test/data/convert/en16931/out/invoice-proforma.xml",
+      "ms": 8943
+    },
+    {
+      "file": "odoo/addons/l10n_hr_edi/tests/test_files/test_invoice_exemption_e.xml",
+      "ms": 8390
+    },
+    {
+      "file": "phive-rules/phive-rules-simplerinvoicing/src/test/resources/external/test-files/simplerinvoicing/SI-UBL-2.0.3.2/SI-UBL-2.0_BR-NL-8_error_381.xml",
+      "ms": 7832
+    }
+  ],
+  "hung": []
+}
