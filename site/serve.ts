@@ -15,7 +15,7 @@ Bun.serve({
     const path = normalize(decodeURIComponent(url.pathname.slice(BASE.length - 1))).replace(/^(\.\.[/\\])+/, '');
     let file = Bun.file(join(dir, path.endsWith('/') ? `${path}index.html` : path));
     if (!(await file.exists()) && !/\.[a-z0-9]+$/i.test(path)) {
-      // GitHub Pages answers /docs/cli with a redirect to /docs/cli/.
+      // Answer /docs/cli with a redirect to /docs/cli/.
       if (await Bun.file(join(dir, path, 'index.html')).exists()) return Response.redirect(new URL(`${url.pathname}/`, url), 301);
     }
     if (await file.exists()) return new Response(file);

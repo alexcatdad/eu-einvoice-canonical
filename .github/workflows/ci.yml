@@ -135,11 +135,9 @@ jobs:
           name: dist
           path: dist
           if-no-files-found: error
-      - name: Rebuild under the existing GitHub Pages project path
-        if: matrix.browser == 'chromium' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          LEGACY_PAGES: '1'
-        run: bun run build:site
+      - name: Redirect HTML routes and keep published schemas and downloads available
+        if: matrix.browser == 'chromium'
+        run: bun site/legacy-pages.ts
       - name: Upload the site
         if: matrix.browser == 'chromium' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -180,8 +178,8 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ',') }}
         run: test "$RESULTS" = "success,success,success"
 
-  deploy:
-    needs: [test, site]
+  legacy-pages:
+    needs: cloudflare
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10

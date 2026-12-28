@@ -4,17 +4,17 @@
 [![CodeQL](https://img.shields.io/badge/CodeQL-enabled-brightgreen)](https://github.com/alexcatdad/eu-einvoice-canonical/security/code-scanning)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/alexcatdad/eu-einvoice-canonical/badge)](https://scorecard.dev/viewer/?uri=github.com/alexcatdad/eu-einvoice-canonical)
 [![License: 0BSD](https://img.shields.io/badge/license-0BSD-blue)](LICENSE)
-[![Pages](https://img.shields.io/badge/demo-GitHub%20Pages-blue)](https://alexcatdad.github.io/eu-einvoice-canonical/)
+[![Demo](https://img.shields.io/badge/demo-escu.dev-blue)](https://eu-einvoice-canonical.escu.dev/)
 
 [Contributing](CONTRIBUTING.md) | [Code of Conduct](CODE_OF_CONDUCT.md) | [Security](SECURITY.md) | [Changelog](CHANGELOG.md) | [Migrating to v2](docs/MIGRATION-V2.md)
 
 One TypeScript model for every XML e-invoice you can receive from the 27 EU member states, plus the layer that gets you from a received file to "this is format X, version Y": unwrapping (PDF/A-3, `.p7m`, ZIP, SBDH, SOAP, legacy encodings), detection, and parsing into canonical JSON.
 
-**Try it in the browser:** [alexcatdad.github.io/eu-einvoice-canonical](https://alexcatdad.github.io/eu-einvoice-canonical/). Drop an invoice and get the JSON. The page runs the same code as the library, entirely client-side; files are never uploaded.
+**Try it in the browser:** [eu-einvoice-canonical.escu.dev](https://eu-einvoice-canonical.escu.dev/). Drop an invoice and get the JSON. The page runs the same code as the library, entirely client-side; files are never uploaded.
 
 **Status:**
 - Every parser family is implemented: UBL (Peppol BIS 3 and self-billing, PINT, XRechnung, NLCIUS, CIUS-RO, CIUS-PT, HR-CIUS, OIOUBL, plain EN 16931), CII (Factur-X/ZUGFeRD 2 in every profile, XRechnung CII), Svefaktura 1.0, FatturaPA, KSeF FA(2)/FA(3)/FA_RR, Facturae, ISDOC, ebInterface, Finvoice, e-arve, eSLOG 2.0, ZUGFeRD 1.0, TEAPPSXML and myDATA.
-- Also built: CAdES/XAdES signature verification, opt-in XSD and Schematron source validation, field-level provenance, the `einvoice` CLI, a coverage gate, and a per-format conformance checklist (the [conformance page](https://alexcatdad.github.io/eu-einvoice-canonical/conformance/) on the site).
+- Also built: CAdES/XAdES signature verification, opt-in XSD and Schematron source validation, field-level provenance, the `einvoice` CLI, a coverage gate, and a per-format conformance checklist (the [conformance page](https://eu-einvoice-canonical.escu.dev/conformance/) on the site).
 - How well each format is covered (fixtures, real samples, mapping source, validation) is in the generated conformance checklist, not in this README, so it cannot drift.
 
 ```
@@ -43,7 +43,7 @@ received file ──► unwrap() ──► XML payload(s) ──► detectXml() 
 | `test/` | Detection, parser, hostile-input and value tests (about 160), plus `fixtures/expected.json` for the known-answer sweep. |
 | `scripts/sweep.ts` | Runs detection over a directory tree. Without `--expect` it counts formats; with `--expect answers.json` it checks each file against a known answer and exits 1 on a mismatch. |
 | `schemas/` | Generated JSON Schemas (draft 2020-12) for `CanonicalInvoice` and `ConvertResult`. `bun run build:schemas` regenerates them from `src/canonical.ts`; CI fails when they are stale. |
-| `site/` | The GitHub Pages site, an Astro project with its own `package.json`: Starlight docs generated from this README (`site/docs.ts`), the browser converter as a React island, and the conformance, real-world results and API reference pages. `bun run build:site` builds it into `dist/`. |
+| `site/` | The static site, an Astro project with its own `package.json`: Starlight docs generated from this README (`site/docs.ts`), the browser converter as a React island, and the conformance, real-world results and API reference pages. `bun run build:site` builds it into `dist/`. |
 
 ## Site languages
 
@@ -179,7 +179,7 @@ Peppol: the buyer reference (BT-10) and the buyer electronic address (BT-49) are
 
 Command line: `einvoice convert --extract-pdf <file...>` prints or writes `ok` invoices like converted XML. A draft prints its problems on stderr, is never written and exits 3, as do `unsupported` and `not-an-invoice`; `error` exits 7.
 
-Limits: only a received PDF file is read, not PDFs inside a ZIP. Page and work limits bound extraction; a PDF over them is `unsupported` with the reason. The options are described on `ConvertOptions` ([TypeDoc](https://alexcatdad.github.io/eu-einvoice-canonical/api/)). The HTTP server and the MCP server do not offer the option.
+Limits: only a received PDF file is read, not PDFs inside a ZIP. Page and work limits bound extraction; a PDF over them is `unsupported` with the reason. The options are described on `ConvertOptions` ([TypeDoc](https://eu-einvoice-canonical.escu.dev/api/)). The HTTP server and the MCP server do not offer the option.
 
 Runtime: the text layer is read with the modern build of `pdfjs-dist`, loaded only when extraction is requested, so the rest of the library keeps its runtime support. Extraction is supported on Bun 1.4+ and current browsers only, not on Node: the modern build needs `Math.sumPrecise`, which V8 ships behind a flag, so no released Node version runs it. On other runtimes the file is `unsupported` (`unsupported-runtime`) with a reason naming the supported runtimes, instead of failing. The legacy build is not used because it loads a native canvas module in Node. `pdfjs-dist` lists `@napi-rs/canvas` as an optional dependency, so package managers download it unless optional dependencies are omitted (`npm install --omit=optional`, `bun install --omit optional`); extraction never loads it.
 
@@ -376,7 +376,7 @@ relations: [
 
 The browser converter’s **Lines** tab exports selected canonical JSON for a model and validates pasted annotation responses. Imported annotations stay separate from the invoice and are marked unreviewed; the converter makes no model request. See [canonical line annotations](docs/LINE-ANNOTATIONS.md) for the prompt, settings, examples and schema.
 
-The separate [evaluation page](https://alexcatdad.github.io/eu-einvoice-canonical/eval/) (`site/eval.ts`) retains the original browser-model integration (`site/model.ts`: WebLLM with Qwen3, or Chrome's Gemini Nano). It scores the rules and models on the labelled set in `src/relations/labelled.ts` and records accuracy, time, download size and memory. Its legacy `applyModelLabels(invoice, labeller)` merges output without overriding a rule and marks model relations `method: 'model'`, `confidence: 'review'`.
+The separate [evaluation page](https://eu-einvoice-canonical.escu.dev/eval/) (`site/eval.ts`) retains the original browser-model integration (`site/model.ts`: WebLLM with Qwen3, or Chrome's Gemini Nano). It scores the rules and models on the labelled set in `src/relations/labelled.ts` and records accuracy, time, download size and memory. Its legacy `applyModelLabels(invoice, labeller)` merges output without overriding a rule and marks model relations `method: 'model'`, `confidence: 'review'`.
 
 For a separate, provider-independent consumer example, see [canonical line annotations](docs/LINE-ANNOTATIONS.md). It uses HuJSON for human-edited assets, standard JSON for model requests, and strict validation of complete annotation responses. It preserves the source invoice and represents unresolved roles and subjects separately; it does not replace the existing relation rules.
 
@@ -384,9 +384,9 @@ For a separate, provider-independent consumer example, see [canonical line annot
 
 Consumers that are not written in TypeScript can validate and generate code from the output with three JSON Schemas (draft 2020-12), generated from the types and published with the site:
 
-- [`canonical-invoice.v1.schema.json`](https://alexcatdad.github.io/eu-einvoice-canonical/schemas/canonical-invoice.v1.schema.json): one `CanonicalInvoice`
-- [`convert-result.v1.schema.json`](https://alexcatdad.github.io/eu-einvoice-canonical/schemas/convert-result.v1.schema.json): what `convert()` returns (`outcomes[].invoices[]` are `CanonicalInvoice`s)
-- [`inspect-result.v1.schema.json`](https://alexcatdad.github.io/eu-einvoice-canonical/schemas/inspect-result.v1.schema.json): what `inspect()` returns, including the `Detection` type
+- [`canonical-invoice.v1.schema.json`](https://eu-einvoice-canonical.escu.dev/schemas/canonical-invoice.v1.schema.json): one `CanonicalInvoice`
+- [`convert-result.v1.schema.json`](https://eu-einvoice-canonical.escu.dev/schemas/convert-result.v1.schema.json): what `convert()` returns (`outcomes[].invoices[]` are `CanonicalInvoice`s)
+- [`inspect-result.v1.schema.json`](https://eu-einvoice-canonical.escu.dev/schemas/inspect-result.v1.schema.json): what `inspect()` returns, including the `Detection` type
 
 Decimals, dates and times are strings with a `pattern`; open code lists (currency, country, VAT category, unit...) are plain strings whose common values are listed under `examples`; the BT/BG comments are the `description`s. Objects are open (`additionalProperties` is not false), so a payload from a newer minor release still validates. `bun run build:schemas` rewrites the files (and `schemas/formats.json` and `openapi/openapi.json`) and the CI `test` job runs `bun run check:schemas`, which fails when the committed files differ from the types. Every test fixture's converted output is validated against them in `test/schema.test.ts`.
 
@@ -399,7 +399,7 @@ The library exports `schemaVersion` (`'v1'`), the major version in the schema fi
 
 ## Conversion API (HTTP)
 
-`einvoice serve` starts a small stateless server that implements [`openapi/openapi.yaml`](openapi/openapi.yaml) (OpenAPI 3.1) with the same `convert()`, `inspect()` and `detectXml()` as the library. The rendered reference is at [/api-reference/](https://alexcatdad.github.io/eu-einvoice-canonical/api-reference/) on the site.
+`einvoice serve` starts a small stateless server that implements [`openapi/openapi.yaml`](openapi/openapi.yaml) (OpenAPI 3.1) with the same `convert()`, `inspect()` and `detectXml()` as the library. The rendered reference is at [/api-reference/](https://eu-einvoice-canonical.escu.dev/api-reference/) on the site.
 
 ```sh
 einvoice serve --port 8080 --cors          # or: bun src/cli.ts serve
@@ -416,7 +416,7 @@ curl -X POST -F file=@invoice.pdf http://localhost:8080/v1/inspect
 | `GET /v1/schemas/{name}` | `canonical-invoice`, `convert-result` or `inspect-result` JSON Schema. |
 | `GET /health` | Liveness, package and schema versions. |
 
-Errors are `application/problem+json` ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)) and use the CLI's exit-code categories as `type` URIs ([listed here](https://alexcatdad.github.io/eu-einvoice-canonical/problems/)): `unsafe-or-malformed` (400, and 413 for a limit), `unsupported`, `validation-failed` and `partial` (422, with the full result in `result`), `validator-unavailable` (503) and `internal` (500). `?euTrust=true` needs a trusted-list snapshot, so start the server with `--eu-trust`; `?validate=true` runs the XSD and Schematron layers. Missing, unsupported or size-limited required checks answer 503 even if another layer passes; failed checks answer 422. Conversion errors retain any independently obtained validation report on the outcome.
+Errors are `application/problem+json` ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)) and use the CLI's exit-code categories as `type` URIs ([listed here](https://eu-einvoice-canonical.escu.dev/problems/)): `unsafe-or-malformed` (400, and 413 for a limit), `unsupported`, `validation-failed` and `partial` (422, with the full result in `result`), `validator-unavailable` (503) and `internal` (500). `?euTrust=true` needs a trusted-list snapshot, so start the server with `--eu-trust`; `?validate=true` runs the XSD and Schematron layers. Missing, unsupported or size-limited required checks answer 503 even if another layer passes; failed checks answer 422. Conversion errors retain any independently obtained validation report on the outcome.
 
 The server writes nothing to disk and keeps no state. The upload is read through a counting reader and refused with 413 as soon as it passes `maxFileBytes` (50 MiB; `--limits '{"maxFileBytes":10485760}'` lowers it, the other `UnwrapLimits` apply too). CORS is off unless you pass `--cors` (any origin) or `--cors=https://app.example`. It listens on 127.0.0.1 by default; there is no authentication, so put it behind your own gateway before exposing it.
 
@@ -431,11 +431,11 @@ Contract tests (`test/api-contract.test.ts`) start the server in-process, send e
 
 ## Deliverables and versioning
 
-What the project publishes, all from the same TypeScript sources and listed on the [Deliverables page](https://alexcatdad.github.io/eu-einvoice-canonical/deliverables/):
+What the project publishes, all from the same TypeScript sources and listed on the [Deliverables page](https://eu-einvoice-canonical.escu.dev/deliverables/):
 
 | Deliverable | Where | Version |
 | --- | --- | --- |
-| TypeScript library and types | this package (`src/index.ts`), [TypeDoc](https://alexcatdad.github.io/eu-einvoice-canonical/api/) | package semver (`package.json`) |
+| TypeScript library and types | this package (`src/index.ts`), [TypeDoc](https://eu-einvoice-canonical.escu.dev/api/) | package semver (`package.json`) |
 | JSON Schemas | `schemas/*.v1.schema.json`, published at `/schemas/` | `v1` in the file names and `$id`s |
 | Format registry | `schemas/formats.json`, `GET /v1/formats` | follows the package |
 | HTTP API | `openapi/openapi.yaml` (and `.json`), `einvoice serve`, the Dockerfile | `/v1` path prefix; the spec carries its own `info.version` |

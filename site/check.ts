@@ -54,7 +54,7 @@ export function checkSite(dist: string, root: string): CheckResult {
     ids.set(f, new Set([...t.matchAll(ID)].map((m) => decode(m[1]!))));
   }
 
-  /** The file a site path (after the base) resolves to, as GitHub Pages serves it. */
+  /** The file a site path (after the base) resolves to. */
   const resolve = (path: string): string | undefined => {
     const p = decodeURIComponent(path);
     if (p === '' || p.endsWith('/')) return files.has(`${p}index.html`) ? `${p}index.html` : undefined;

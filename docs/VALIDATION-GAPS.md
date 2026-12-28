@@ -1,6 +1,6 @@
 # Validation acquisition and qualification gaps
 
-Local implementation status, 2026-10-18. Missing native checks remain required and produce incomplete full-source validation. Schema-only acceptance is a separate, explicitly requested scope. Default outputs contain43 approved bundles;64 locally qualified artifacts are excluded by `validation/distribution.json`. This table describes technical qualification; it does not imply that every locally tested artifact ships. See [distribution and local qualification](https://alexcatdad.github.io/eu-einvoice-canonical/docs/source-validation/#distribution-and-local-qualification).
+Local implementation status, 2026-10-18. Missing native checks remain required and produce incomplete full-source validation. Schema-only acceptance is a separate, explicitly requested scope. Default outputs contain43 approved bundles;64 locally qualified artifacts are excluded by `validation/distribution.json`. This table describes technical qualification; it does not imply that every locally tested artifact ships. See [distribution and local qualification](https://eu-einvoice-canonical.escu.dev/docs/source-validation/#distribution-and-local-qualification).
 
 | Area | Remaining work or constraint | Evidence / next concrete step |
 | --- | --- | --- |
