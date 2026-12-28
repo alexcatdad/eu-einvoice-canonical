@@ -112,7 +112,7 @@ const EN = (syntax: string) =>
 const XR = 'https://github.com/itplr-kosit/xrechnung-schematron/releases/download/v2.6.0/xrechnung-3.0.2-schematron-2.6.0.zip';
 const PEPPOL = (f: string) => `https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/v3.0.20/rules/sch/${f}`;
 
-const MAY_2026 = 'https://docs.peppol.eu/poacc/billing/3.0/upcoming/files/';
+const MAY_2026 = 'https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/75009b9022a58dbb2921bcd970669a4d2e1391eb/rules/sch/';
 
 import facturxSpecs from './facturx-validation-specs.json' with { type: 'json' };
 import { FRANCE_RFE_VALIDATION_SPECS } from './france-rfe-validation-specs.js';
@@ -209,7 +209,7 @@ const SPECS: (XsdSpec | SchematronSpec)[] = [
     upstream: 'https://docs.peppol.eu/poacc/billing/3.0/upcoming/release-notes/',
     sch: { url: `${MAY_2026}PEPPOL-EN16931-UBL.sch`, sha256: '62e5b67892f12755352d78b06f63229a02cc2eccc748677c56efbc8dbcb336e3' },
     entry: 'PEPPOL-EN16931-UBL.sef.json.gz',
-    note: 'Peppol-specific rules; paired with the EN 1.3.16 artifact from the same May 2026 publication. Source hash pins the otherwise mutable upstream URL.',
+    note: 'Peppol-specific rules; paired with the EN 1.3.16 artifact from the same May 2026 publication. The source commit matches the original May publication checksum.',
   },
   {
     kind: 'xsd',
