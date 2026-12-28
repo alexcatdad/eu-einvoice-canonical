@@ -8,14 +8,14 @@ Annotations remain inferred and unreviewed even after validation. Unknown roles 
 
 These files are included in the Pages deployment and copied unchanged from the source example:
 
-- [System prompt](https://alexcatdad.github.io/eu-einvoice-canonical/examples/line-annotations/system-prompt.txt)
-- [Model settings in HuJSON](https://alexcatdad.github.io/eu-einvoice-canonical/examples/line-annotations/config.hujson)
-- [Three teaching examples in HuJSON](https://alexcatdad.github.io/eu-einvoice-canonical/examples/line-annotations/examples.hujson)
-- [Structured output schema in HuJSON](https://alexcatdad.github.io/eu-einvoice-canonical/examples/line-annotations/response-format.hujson)
-- [Complete synthetic canonical invoice](https://alexcatdad.github.io/eu-einvoice-canonical/examples/line-annotations/invoice.hujson)
-- [Expected synthetic annotations](https://alexcatdad.github.io/eu-einvoice-canonical/examples/line-annotations/expected.hujson)
+- [System prompt](https://eu-einvoice-canonical.escu.dev/examples/line-annotations/system-prompt.txt)
+- [Model settings in HuJSON](https://eu-einvoice-canonical.escu.dev/examples/line-annotations/config.hujson)
+- [Three teaching examples in HuJSON](https://eu-einvoice-canonical.escu.dev/examples/line-annotations/examples.hujson)
+- [Structured output schema in HuJSON](https://eu-einvoice-canonical.escu.dev/examples/line-annotations/response-format.hujson)
+- [Complete synthetic canonical invoice](https://eu-einvoice-canonical.escu.dev/examples/line-annotations/invoice.hujson)
+- [Expected synthetic annotations](https://eu-einvoice-canonical.escu.dev/examples/line-annotations/expected.hujson)
 
-The [source example](https://github.com/alexcatdad/eu-einvoice-canonical/tree/main/examples/line-annotations) contains the runnable consumer and HuJSON helper. In the [browser converter](https://alexcatdad.github.io/eu-einvoice-canonical/), choose **Peppol invoice (annotation example)** and open **Lines** to inspect, copy or download the selected canonical input. Paste a complete annotation response into the same panel to validate its structure and identifiers, then download the result marked `unreviewed`. The original invoice is unchanged. Editing the response clears its validation result; changing invoices clears the imported view. The converter makes no model request. The separate line-labelling evaluation retains its original browser-model integration.
+The [source example](https://github.com/alexcatdad/eu-einvoice-canonical/tree/main/examples/line-annotations) contains the runnable consumer and HuJSON helper. In the [browser converter](https://eu-einvoice-canonical.escu.dev/), choose **Peppol invoice (annotation example)** and open **Lines** to inspect, copy or download the selected canonical input. Paste a complete annotation response into the same panel to validate its structure and identifiers, then download the result marked `unreviewed`. The original invoice is unchanged. Editing the response clears its validation result; changing invoices clears the imported view. The converter makes no model request. The separate line-labelling evaluation retains its original browser-model integration.
 
 ## Run the saved example
 

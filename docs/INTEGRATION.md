@@ -169,7 +169,7 @@ test('packed Node consumer converts and validates the XRechnung fixture', async 
 });
 ```
 
-This test checks conversion, opt-in metadata and a complete pass for this fixture using the distributed rules. It does not establish validation coverage for other formats or production invoices. For generated API details, use the [TypeDoc reference](https://alexcatdad.github.io/eu-einvoice-canonical/api/).
+This test checks conversion, opt-in metadata and a complete pass for this fixture using the distributed rules. It does not establish validation coverage for other formats or production invoices. For generated API details, use the [TypeDoc reference](https://eu-einvoice-canonical.escu.dev/api/).
 
 ## Verify TypeScript declarations
 

@@ -3,8 +3,7 @@
  * Astro config and pages, and the tests. Nothing here runs in the browser.
  */
 
-export const SITE_URL =
-  process.env.LEGACY_PAGES === '1' ? 'https://alexcatdad.github.io/eu-einvoice-canonical/' : 'https://eu-einvoice-canonical.escu.dev/';
+export const SITE_URL = 'https://eu-einvoice-canonical.escu.dev/';
 export const REPO_URL = 'https://github.com/alexcatdad/eu-einvoice-canonical';
 export const SITE_NAME = 'E-invoice to JSON';
 /** Deployment base for the current build. */

@@ -1,7 +1,7 @@
 {
   "name": "eu-einvoice-canonical-site",
   "private": true,
-  "description": "The GitHub Pages site: Astro with Starlight for the docs, a React island for the converter. Its own package, because TypeDoc (starlight-typedoc) needs the JavaScript TypeScript compiler (5.x), not the native 7.x the library uses.",
+  "description": "The static site: Astro with Starlight for the docs, a React island for the converter. Its own package, because TypeDoc (starlight-typedoc) needs the JavaScript TypeScript compiler (5.x), not the native 7.x the library uses.",
   "type": "module",
   "scripts": {
     "build": "bun prepare.ts && ASTRO_TELEMETRY_DISABLED=1 bun --bun ./node_modules/astro/bin/astro.mjs build && bun check.ts",
